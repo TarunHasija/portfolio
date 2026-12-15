@@ -1,0 +1,8 @@
+.rail { display: none; position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.sticker { position: absolute; display: block; filter: drop-shadow(0 3px 3px rgb(0 0 0 / 10%)); }
+.thinking { top: 228px; right: calc(100% + 28px); width: 80px; transform: rotate(-7deg); }
+.ferrari { top: 280px; left: calc(100% + 28px); width: 108px; transform: rotate(6deg); }
+.image { display: block; width: 100%; height: auto; user-select: none; }
+/* Keep them in document space, outside the centered column. Narrow screens
+   have no empty side gutters, so these purely decorative images stay hidden. */
+@media (min-width: 1080px) { .rail { display: block; } }

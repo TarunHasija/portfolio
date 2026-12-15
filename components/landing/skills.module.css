@@ -1,0 +1,16 @@
+.icon { display: inline-grid; flex: 0 0 18px; width: 18px; height: 18px; place-items: center; color: var(--muted-foreground); transition: color 180ms ease; }
+.icon > svg { grid-area: 1 / 1; width: 18px; height: 18px; }
+.monochrome, .fullColor { transition: opacity 180ms ease; }
+.monochrome { opacity: 1; }
+.fullColor { opacity: 0; }
+.chip:hover .icon { color: var(--skill-brand-color, var(--primary)); }
+.chip:hover .monochrome { opacity: 0; }
+.chip:hover .fullColor { opacity: 1; }
+/* Touch has no hover; keep the same brand identity visible without making
+   informational labels into extra buttons or keyboard stops. */
+@media (hover: none) {
+  .icon { color: var(--skill-brand-color, var(--primary)); }
+  .monochrome { opacity: 0; }
+  .fullColor { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .icon, .monochrome, .fullColor { transition: none; } }

@@ -1,0 +1,14 @@
+.button { display: inline-grid; grid-template-areas: "avatar"; flex: 0 0 44px; width: 44px; height: 40px; place-items: center; padding: 0; border: 0; border-radius: 10px; background: transparent; vertical-align: middle; }
+.button img { grid-area: avatar; display: block; width: 44px; height: 38px; object-fit: contain; transform-origin: center; transition: opacity 90ms ease, transform 220ms var(--motion-ease-standard); }
+.button:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
+.normal { opacity: 1; }
+.blink { opacity: 0; }
+.button[data-blinking] .normal, .button:focus-visible .normal { opacity: 0; }
+.button[data-blinking] .blink, .button:focus-visible .blink { opacity: 1; }
+.button[data-blinking] img, .button:focus-visible img { transform: translateX(4px) rotate(6deg) scale(1.08); }
+@media (hover: hover) and (pointer: fine) {
+  .button:hover .normal { opacity: 0; }
+  .button:hover .blink { opacity: 1; }
+  .button:hover img { transform: translateX(4px) rotate(6deg) scale(1.08); }
+}
+@media (prefers-reduced-motion: reduce) { .button img { transition: none; transform: none !important; } }

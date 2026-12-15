@@ -1,0 +1,123 @@
+.dock, .content { --trigger-width: 116px; --badge-size: 40px; --arc-gap: 12px; --arc-radius: calc((var(--badge-size) + var(--arc-gap)) / 0.364471); }
+.dock {
+  --trigger-width: 116px;
+  position: fixed;
+  z-index: 65;
+  right: 24px;
+  bottom: max(24px, env(safe-area-inset-bottom));
+  width: var(--trigger-width);
+  height: 116px;
+  pointer-events: none;
+}
+.trigger {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  width: var(--trigger-width);
+  flex-direction: column;
+  align-items: center;
+  border-radius: 16px;
+  padding: 0 4px 6px;
+  background: transparent;
+  color: var(--muted-foreground);
+  outline: none;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+}
+.trigger:focus-visible .caption { outline: 2px solid var(--ring); outline-offset: 3px; }
+.scene {
+  position: relative;
+  display: block;
+  width: 108px;
+  height: 88px;
+  perspective: 480px;
+  transform-style: preserve-3d;
+}
+.layer { position: absolute; inset: 0; display: block; width: 100%; height: 100%; overflow: visible; backface-visibility: hidden; }
+.back { transform: translateZ(-4px); filter: drop-shadow(0 8px 10px rgb(0 0 0 / 15%)); }
+.paper { transform-origin: center bottom; }
+.front { transform-origin: 50% 96.15%; transform-style: preserve-3d; }
+.gussets { transform: translateZ(-2px); pointer-events: none; }
+.glassFace {
+  position: absolute;
+  left: 6.25%;
+  right: 6.25%;
+  top: 30.7%;
+  bottom: 3.8%;
+  border-radius: 8px;
+  background: linear-gradient(135deg, rgb(210 236 255 / 55%), rgb(79 144 218 / 28%));
+  backdrop-filter: blur(12px) saturate(150%);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 65%), inset 0 -1px 6px rgb(42 94 157 / 12%), 0 8px 12px rgb(0 0 0 / 10%);
+  clip-path: polygon(0 0, 100% 0, 96% 100%, 2% 100%);
+}
+.caption {
+  margin-top: 6px;
+  padding: 3px 9px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: color-mix(in oklch, var(--background) 55%, transparent);
+  backdrop-filter: blur(12px);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 12px;
+  line-height: 1.5;
+  transition: color 160ms ease;
+}
+.trigger:hover .caption, .trigger[data-state="open"] .caption { color: var(--foreground); }
+:global([data-radix-popper-content-wrapper]):has(> .content) { pointer-events: none; }
+.content {
+  z-index: 85;
+  width: calc(1.258819 * var(--arc-radius) + var(--badge-size));
+  height: calc(var(--arc-radius) + var(--badge-size));
+  padding: 0;
+  outline: none;
+  pointer-events: none;
+}
+.content::before {
+  content: "";
+  position: absolute;
+  inset: -12px;
+  pointer-events: auto;
+  /* Only the invisible hover bridge is clipped. Moving icons remain whole. */
+  clip-path: polygon(0 0, 100% 0, 100% calc(var(--badge-size) + 32px), 44% calc(var(--badge-size) + 32px), 44% 100%, 0 100%);
+}
+.items { position: relative; width: 100%; height: 100%; margin: 0; padding: 0; list-style: none; }
+.badge {
+  position: absolute;
+  top: calc(var(--arc-y) * var(--arc-radius));
+  left: calc(var(--arc-x) * var(--arc-radius));
+  display: flex;
+  width: var(--badge-size);
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  color: var(--foreground);
+  pointer-events: none;
+}
+.bubble {
+  display: grid;
+  width: var(--badge-size);
+  height: var(--badge-size);
+  place-items: center;
+  border: 1px solid color-mix(in oklch, var(--foreground) 14%, transparent);
+  border-radius: 50%;
+  background: color-mix(in oklch, var(--popover) 64%, transparent);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 24%), 0 6px 16px rgb(0 0 0 / 12%);
+}
+.icon { width: 27px; height: 27px; color: var(--tool-color); }
+@media (max-width: 767px) {
+  .content { --trigger-width: 88px; --badge-size: 36px; }
+  .dock { --trigger-width: 88px; right: 16px; bottom: calc(6rem + env(safe-area-inset-bottom)); height: 92px; }
+  .scene { width: 80px; height: 65px; }
+  .caption { font-size: 11px; }
+}
+@media (max-width: 359px) {
+  .content { --badge-size: 32px; }
+  .bubble .icon { width: 22px; height: 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .trigger, .caption { transition: none; }
+}
