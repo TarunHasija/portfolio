@@ -1,0 +1,4 @@
+.hintSpace { height: 52px; }
+.flipHint { position: absolute; top: -52px; right: -12px; z-index: 3; width: 118px; height: 70px; color: var(--muted-foreground); pointer-events: none; user-select: none; }
+.flipHint span { display: block; width: max-content; font-size: 22px; font-weight: 400; line-height: 1.1; transform: rotate(-4deg); }
+.flipHint svg { position: absolute; right: 0; top: 12px; width: 72px; height: 52px; transform: rotate(90deg); }

@@ -9,9 +9,12 @@ import { Squircle } from "./squircle";
 import { MOTION_EASE } from "@/lib/motion";
 import styles from "./vibe-coding.module.css";
 import { PlaygroundComposer, useComposerState } from "./playground-composer";
+import { UserCardDemo } from "./user-card-demo";
+import { StarlightDemo } from "./starlight-demo";
 
 export function VibeCoding() {
   const [selected, setSelected] = useState<BentoCard | null>(null);
+  const [starlightReplay, setStarlightReplay] = useState(0);
   const composerState = useComposerState(selected?.demo === "composer");
   const triggerRef = useRef<HTMLButtonElement | null>(null);
   const reducedMotion = useReducedMotion();
@@ -37,6 +40,7 @@ export function VibeCoding() {
             {vibeCards.map((card, index) => (
               <motion.article
                 key={card.id}
+                id={card.id}
                 layoutId={`card-${card.id}`}
                 className={`${styles["bento-card"]} ${styles[card.placement]}`}
                 style={{ borderRadius: 0 }}
@@ -57,6 +61,14 @@ export function VibeCoding() {
                         }}
                       ><span className={styles["card-open-icon"]}><ArrowUpRight size={18} strokeWidth={1.5} /></span></button>
                     </>
+                  ) : card.demo === "user-card" || card.demo === "starlight" ? (
+                    <>
+                      {card.demo === "user-card" ? <UserCardDemo staticPreview /> : <StarlightDemo staticPreview />}
+                      <button type="button" className={styles["demo-launch"]} aria-label={`Open ${card.title}`} aria-haspopup="dialog" onClick={(event) => {
+                        triggerRef.current = event.currentTarget;
+                        setSelected(card);
+                      }}><span className={styles["card-open-icon"]}><ArrowUpRight size={18} strokeWidth={1.5} /></span></button>
+                    </>
                   ) : (
                   <button
                     type="button"
@@ -72,6 +84,7 @@ export function VibeCoding() {
                     <span className={styles["card-open-icon"]} aria-hidden="true"><ArrowUpRight size={18} strokeWidth={1.5} /></span>
                   </button>
                   )}
+                  {card.title && <span className={styles["card-title"]}>{card.title}</span>}
                 </div>
               </motion.article>
             ))}
@@ -87,6 +100,7 @@ export function VibeCoding() {
                     initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
                     transition={{ duration: reducedMotion ? 0 : 0.22 }} />
                 </Dialog.Overlay>
+                <motion.div layout layoutRoot className={styles["preview-root"]}>
                 <Dialog.Content forceMount asChild onCloseAutoFocus={(event) => {
                   event.preventDefault();
                   triggerRef.current?.focus();
@@ -96,7 +110,6 @@ export function VibeCoding() {
                     className={`${styles.theme} ${styles["expanded-card"]}`}
                     style={{ borderRadius: 28 }}
                     transition={transition}
-                    layoutRoot
                   >
                     <Squircle>
                       <Dialog.Title className="sr-only">{selected.title || "Card preview"}</Dialog.Title>
@@ -111,13 +124,17 @@ export function VibeCoding() {
                             </Dialog.Close>
                             <span className={styles["preview-label"]}>Preview</span>
                           </header>
-                          <div className={styles["preview-content"]}>{selected.demo === "composer" ? <PlaygroundComposer state={composerState} /> : selected.expandedContent}</div>
+                          <div className={styles["preview-content"]}>{selected.demo === "composer" ? <PlaygroundComposer state={composerState} /> : selected.demo === "user-card" ? <UserCardDemo /> : selected.demo === "starlight" ? <StarlightDemo replaySignal={starlightReplay} onBack={() => setSelected(null)} onContinue={() => {
+                            const userCard = vibeCards.find((card) => card.demo === "user-card");
+                            if (userCard) setSelected(userCard);
+                          }} /> : selected.expandedContent}</div>
                         </div>
-                        <aside className={styles["preview-details"]} aria-label="Card details">{selected.demo === "composer" ? <div className="space-y-3 text-sm"><h2 className="font-medium">Composer</h2><p className="text-muted-foreground leading-relaxed">Choose a branch, project, and permissions. Add files or drop them into the composer. Enter sends; Shift + Enter adds a new line.</p><p className="text-muted-foreground leading-relaxed">A local demo with simulated attachment preparation and sample context usage. AI, uploads, and microphone input are not connected.</p></div> : selected.details}</aside>
+                        <aside className={styles["preview-details"]} aria-label="Card details">{selected.demo === "composer" ? <div className="space-y-3 text-sm"><h2 className="font-medium">Composer</h2><p className="text-muted-foreground leading-relaxed">Choose a branch, project, and permissions. Add files or drop them into the composer. Enter sends; Shift + Enter adds a new line.</p><p className="text-muted-foreground leading-relaxed">A local demo with simulated attachment preparation and sample context usage. AI, uploads, and microphone input are not connected.</p></div> : selected.demo === "user-card" ? <div className="space-y-3 text-sm"><h2 className="font-medium">HiCollege UserCard</h2><p className="leading-relaxed text-muted-foreground">A profile with two sides. Use the emoji switch to flip between Work and Fun. The card also follows the site theme.</p><p className="leading-relaxed text-muted-foreground">Try View Profile and Send Wave. This preview uses illustrative data and local feedback.</p></div> : selected.demo === "starlight" ? <div className="space-y-3 text-sm"><h2 className="font-medium">Starlights</h2><p className="leading-relaxed text-muted-foreground">A playful introduction from HiCollege. Press and hold the hand, microphone, or like decoration, then release to feel the spring.</p><p className="leading-relaxed text-muted-foreground">Let’s get in opens the UserCard preview.</p><button type="button" className={styles["replay-button"]} onClick={() => setStarlightReplay((value) => value + 1)}>Replay entrance</button></div> : selected.details}</aside>
                       </motion.div>
                     </Squircle>
                   </motion.section>
                 </Dialog.Content>
+                </motion.div>
               </Dialog.Portal>
             )}
           </AnimatePresence>

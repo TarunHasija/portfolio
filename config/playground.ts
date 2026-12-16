@@ -88,6 +88,14 @@ export function findPalette(id: string): PlaygroundPalette {
  * snippet reads like the props table.
  */
 const PLAYGROUNDS: Record<string, PlaygroundSchema> = {
+  "hicollege-user-card": {
+    componentName: "HiCollegeUserCard",
+    controls: [
+      { kind: "toggle", key: "followTheme", label: "Follow site theme", description: "Light selects Work; dark selects Fun.", default: true },
+      { kind: "segmented", key: "defaultMode", label: "Initial face", options: [{ value: "work", label: "Work" }, { value: "fun", label: "Fun" }], default: "work" },
+    ],
+    resolve: (values) => ({ followTheme: values.followTheme, defaultMode: values.defaultMode }),
+  },
   "usage-card": {
     componentName: "UsageCard",
     controls: [

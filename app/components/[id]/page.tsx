@@ -31,7 +31,7 @@ import { getRegistrySourceUrl } from "@/lib/registry/registry-source";
 import { ComponentPlayground } from "./playground";
 
 export async function generateStaticParams() {
-  return getEnabledComponents().map((c) => ({ id: c.id }));
+  return getEnabledComponents().filter((c) => c.distribution !== "local").map((c) => ({ id: c.id }));
 }
 
 export async function generateMetadata({

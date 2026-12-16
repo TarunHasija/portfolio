@@ -28,6 +28,7 @@
 }
 .bento-card { position: relative; min-width: 0; min-height: 0; isolation: isolate; }
 .grid-card-surface { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--surface); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); transition: background 180ms ease, border-color 180ms ease; }
+.card-title { position: absolute; bottom: 10px; left: 14px; z-index: 1; pointer-events: none; font-size: 12px; font-weight: 500; color: var(--muted-foreground); }
 .bento-card:hover .grid-card-surface { background: var(--surface-hover); border-color: color-mix(in oklch, var(--primary) 30%, var(--border)); }
 
 
@@ -50,7 +51,8 @@
 .demo-launch:hover .card-open-icon, .demo-launch:focus-visible .card-open-icon { opacity: 1; transform: none; }
 
 .preview-backdrop { position: fixed; z-index: 100; inset: 0; background: color-mix(in oklch, var(--background) 70%, transparent); backdrop-filter: blur(12px); }
-.expanded-card { position: fixed; z-index: 110; inset: 24px; max-width: 1100px; margin-inline: auto; outline: none; }
+.preview-root { position: fixed; z-index: 110; inset: 0; pointer-events: none; }
+.expanded-card { position: fixed; z-index: 110; inset: 24px; max-width: 1100px; margin-inline: auto; outline: none; pointer-events: auto; }
 .expanded-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 27%); height: 100%; padding: 6px; gap: 6px; }
 .preview-main { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
 .preview-toolbar { display: flex; align-items: center; gap: 10px; padding: 12px; }
@@ -59,6 +61,12 @@
 .preview-label { display: grid; place-items: center; height: 42px; padding: 0 22px; border: 1px solid var(--border); border-radius: 999px; background: var(--background); color: var(--foreground); font-size: 14px; }
 .preview-content { flex: 1; min-height: 0; overflow: auto; padding: 24px; }
 .preview-content:has([data-composer]) { padding: 0; }
+.grid-card-surface:has([data-user-card-demo]) { display: flex; align-items: center; justify-content: center; }
+.grid-card-surface [data-user-card-demo] { height: 100%; min-height: 0; padding: 32px 24px 44px; }
+.preview-content:has([data-user-card-demo]) { display: flex; align-items: safe center; padding: 0; }
+.preview-content:has([data-starlight-demo]) { display: flex; padding: 0; }
+.replay-button { padding: 10px 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--background); font-size: 12px !important; }
+.theme [data-user-card] button { font-family: "HiCollege Outfit", sans-serif; }
 .preview-details { min-width: 0; min-height: 0; padding: 16px; border-radius: 23px; corner-shape: squircle; background: color-mix(in oklch, var(--muted) 35%, var(--background)); overflow: auto; }
 
 @media (max-width: 900px) {

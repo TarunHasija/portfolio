@@ -54,6 +54,14 @@ No API keys are needed. There is no analytics tracking or data sent to the origi
 - Canvas wave pixels and moving testimonials vary with time, device and GPU. The original animation implementations/timings are retained; screenshots cannot match a moving reference frame pixel for pixel.
 - Tiny labels and muted text retain the reference's original sizes/contrast. These baseline design choices are documented in the visual verification report rather than silently restyled.
 
+## HiCollege UserCard
+
+The second Playground tile and homepage showcase include a local web adaptation of HiCollege's Flutter UserCard. It is presented as a visual, interactive demo in the Playground; the former component/code page redirects to `/vibe-coding#vibe-2`. Edit `components/ui/hicollege-user-card.tsx` and its CSS module for the reusable card; `components/portfolio/user-card-demo.tsx` supplies the responsive demo stage. The Work/Fun faces, 500 ms flip, emoji switch, avatar ring, watermark and row spacing follow the local Flutter implementation. Profile data and actions are illustrative and local. Artwork and font provenance are in `public/images/hicollege/SOURCES.md`, with font licenses alongside the fonts.
+
+## HiCollege Starlights
+
+The third Playground tile and homepage showcase feature Starlights. `components/ui/starlight-onboarding.tsx` ports the original Flutter onboarding composition, title, description and CTA. `config/starlight.ts` records the exact layer positions, entrance intervals, floating amplitudes and delays; the six original transparent images and source notes are in `public/images/hicollege/starlight`. The preview includes a replay control and keyboard-accessible SpringPress decorations, honors reduced motion, and opens the UserCard demo through its CTA. All behavior is local.
+
 ## Attribution and preserved work
 
 Original design/code/assets: [Aditya Ojha](https://www.akoder.xyz/). The original MIT notice is retained in `LICENSE`; vendor/font notices remain alongside their files.

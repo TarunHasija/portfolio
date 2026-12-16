@@ -4,7 +4,7 @@ import type { ComponentDoc } from "./types";
 export const componentsSectionConfig = {
   title: "Playground",
   href: "/vibe-coding",
-  /** How many registry entries the home page previews before "See all". */
+  /** How many titled Playground cards the home page previews before "See all". */
   previewCount: 4,
   seeMoreLabel: "See all",
   /** Copy for the suggestion entry point, dialog, and submit feedback. */

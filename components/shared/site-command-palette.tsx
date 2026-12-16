@@ -24,7 +24,7 @@ import {
   type CommandPaletteItem,
   type CommandPalettePage,
 } from "@/components/ui/command-palette";
-import { getEnabledComponents } from "@/config/components";
+import { vibeCards } from "@/config/vibe-coding";
 import { bookshelfConfig } from "@/config/books";
 import projectFavicons from "@/config/project-favicons.generated.json";
 import { projectsConfig } from "@/config/projects";
@@ -82,14 +82,14 @@ export function SiteCommandPalette({
   const groups = useMemo<CommandPaletteGroup[]>(() => {
     const go = (href: string) => () => router.push(href);
 
-    const componentItems: CommandPaletteItem[] = getEnabledComponents().map(
+    const componentItems: CommandPaletteItem[] = vibeCards.filter((card) => card.title?.trim()).map(
       (component) => {
         return {
           id: `component-${component.id}`,
-          label: component.title,
-          icon: <PortfolioSticker name={component.icon} className="size-4" />,
-          keywords: ["component", "showcase", component.id],
-          onSelect: go(`/components/${component.id}`),
+          label: component.title!,
+          icon: <PortfolioSticker name={component.icon ?? "sparkles"} className="size-4" />,
+          keywords: ["component", "playground", "showcase", component.id],
+          onSelect: go(`/vibe-coding#${component.id}`),
         };
       },
     );
@@ -120,10 +120,10 @@ export function SiteCommandPalette({
           },
           {
             id: "go-components",
-            label: "All components",
+            label: "Playground",
             icon: <Layers className="size-4" />,
-            keywords: ["registry", "catalog", "showcase"],
-            onSelect: go("/components"),
+            keywords: ["components", "experiments", "showcase"],
+            onSelect: go("/vibe-coding"),
           },
           {
             id: "go-bookshelf",

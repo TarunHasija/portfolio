@@ -357,6 +357,8 @@ export type ComponentIcon =
   | "rolodex";
 
 export interface ComponentDoc {
+  /** Local adaptations have no published registry installation command. */
+  distribution?: "local" | "registry";
   id: string;
   title: string;
   description: string;

@@ -9,6 +9,7 @@ import { componentsPageBenefits, getEnabledComponents } from "@/config/component
 import { openGraphConfig } from "@/config/opengraph";
 import { sectionNotes } from "@/config/section-notes";
 import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 
 export const metadata: Metadata = {
   title: openGraphConfig.routes.components.title,
@@ -37,6 +38,8 @@ const benefitIcons = {
 
 export default function ComponentsPage() {
   const components = getEnabledComponents();
+  if (components.length === 0) redirect("/vibe-coding");
+  const publishedComponents = components.filter((component) => component.distribution !== "local");
   const note = sectionNotes.components;
 
   return (
@@ -50,7 +53,7 @@ export default function ComponentsPage() {
           </div>
           <h1 className="section-heading">drop in.<br className="sm:hidden" /> customize. ship.</h1>
 
-          {components.length > 0 && (
+          {publishedComponents.length > 0 && (
             <>
               <ul className="grid gap-x-8 gap-y-5 border-b px-6 py-5 sm:grid-cols-2">
                 {componentsPageBenefits.map(({ icon, title, description }) => {
@@ -71,7 +74,7 @@ export default function ComponentsPage() {
               <section className="px-6 py-2">
                 <RotatingInstallCommand
                   className="mt-4"
-                  ids={components.map((c) => c.id)}
+                  ids={publishedComponents.map((c) => c.id)}
                 />
               </section>
 

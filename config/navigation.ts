@@ -11,7 +11,7 @@ export const navigationConfig = {
 
 export const navigationItems: SiteNavigationItem[] = [
   { id: "home", label: "Home", href: "/", icon: "home", order: 0 },
-  { id: "components", label: "Components", href: "/components", icon: "stack", order: 1 },
+  { id: "components", label: "Playground", href: "/vibe-coding", icon: "stack", order: 1 },
   { id: "about", label: "About", href: "/#about", icon: "testimonial", order: 2 },
   { id: "connect", label: "Connect", href: "/#socials", icon: "sparkles", order: 3 },
 ];

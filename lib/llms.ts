@@ -94,6 +94,9 @@ function componentIndexLines(): string[] {
 }
 
 function registryPreamble(): string[] {
+  if (enabledComponents().every((component) => component.distribution === "local")) {
+    return ["These components are local portfolio adaptations. Their pages include live previews and source; they are not published registry items."];
+  }
   return [
     `Every component below is published as a shadcn registry under the ${registryConfig.namespace} namespace. The namespace is in the official shadcn directory, so the CLI resolves it with no \`components.json\` setup.`,
     "",
@@ -246,11 +249,9 @@ export async function buildLlmsFullTxt(): Promise<string> {
       "",
       dedash(component.description),
       "",
-      "Install:",
-      "",
-      "```bash",
-      ...PACKAGE_MANAGERS.map((pm) => commands[pm]),
-      "```",
+      ...(component.distribution === "local"
+        ? ["Local portfolio component. See its page for source and bundled asset paths."]
+        : ["Install:", "", "```bash", ...PACKAGE_MANAGERS.map((pm) => commands[pm]), "```"]),
       "",
     );
 
