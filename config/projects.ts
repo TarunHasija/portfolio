@@ -1,7 +1,7 @@
 import type { Project } from "@/config/types";
 
 export const projectsSectionConfig = { title: "Work", liveButtonLabel: "View project", sourceButtonLabel: "Source code" };
-// Design years are Behance publication years; code-project years use repository creation.
+// Design years are Behance publication years; app years use repository creation.
 // These are portfolio dates, not inferred app launch dates.
 export const projectsConfig: Project[] = [
   {
@@ -11,14 +11,6 @@ export const projectsConfig: Project[] = [
     image: "/images/projects/therapist-enroute.webp", imageAlt: "Therapist Enroute case study by Tarun Hasija", imageTone: "dark",
     liveUrl: "https://www.behance.net/gallery/248855957/Therapist-Enroute-At-Home-Therapy-Booking-App",
     tags: ["UI/UX", "Product design", "Figma"], year: 2026, status: "published", category: "Design case study", order: 1,
-  },
-  {
-    id: "ui-ux-mastery", title: "UI/UX Mastery", tagline: "An interactive design handbook",
-    description: "A reading app for a UI/UX handbook, with searchable topics, bookmarks and saved learning progress.",
-    content: "An interactive UI/UX handbook built with Next.js, TypeScript, Tailwind and MDX. It includes topic search, learning paths, reading preferences, bookmarks and locally saved progress.\n\nThe public repository documents the content structure and reader implementation.\n\n[View the source](https://github.com/TarunHasija/ui-ux-mastery).",
-    image: "/images/projects/ui-ux-mastery.svg", imageAlt: "UI/UX Mastery handbook project cover", imageTone: "dark",
-    liveUrl: "https://ui-ux-mastery-lilac.vercel.app", githubUrl: "https://github.com/TarunHasija/ui-ux-mastery",
-    tags: ["Next.js", "TypeScript", "Tailwind", "MDX"], year: 2026, status: "shipped", category: "Design & development", order: 3,
   },
   {
     id: "rentease", title: "RentEase", tagline: "A rental property finder · UI/UX design",
@@ -44,26 +36,5 @@ export const projectsConfig: Project[] = [
     image: "/images/projects/oryzn.webp", imageAlt: "Oryzn time visualization app by Tarun Hasija", imageTone: "dark",
     liveUrl: "https://play.google.com/store/apps/details?id=com.oryzn.app", githubUrl: "https://github.com/TarunHasija/oryzn",
     tags: ["Product design", "Figma", "Flutter", "Dart", "Riverpod"], year: 2026, status: "shipped", category: "Design & development", order: 2,
-  },
-  {
-    id: "gymvita", title: "GymVita Connect", tagline: "Fitness management for members & owners",
-    description: "A Flutter and Firebase app for workout plans, nutrition and body-data tracking.",
-    content: "A fitness app connecting members and gym owners, with workout and nutrition plans, body-data tracking and real-time updates. Built with Flutter, GetX, Firebase and API integrations.\n\n[View the portfolio overview](https://tarunhasija.notion.site/tarunhasija).",
-    image: "/images/projects/gymvita.svg", imageAlt: "GymVita Connect project cover", imageTone: "dark",
-    githubUrl: "https://github.com/TarunHasija/gymvita-connect", tags: ["Flutter", "Firebase", "GetX"], year: 2024, status: "shipped", category: "Mobile development", order: 6,
-  },
-  {
-    id: "attendance", title: "Attendance Management", tagline: "Employee check-ins & attendance tracking",
-    description: "An employee attendance app with check-in/out times, location tracking and a calendar view.",
-    content: "A Flutter and Firebase app for employee attendance, including check-in and check-out times, location tracking, profile management and a calendar view.\n\n[View the portfolio overview](https://tarunhasija.notion.site/tarunhasija).",
-    image: "/images/projects/attendance.svg", imageAlt: "Attendance Management project cover", imageTone: "dark",
-    githubUrl: "https://github.com/TarunHasija/Attendance-Management-system", tags: ["Flutter", "Firebase"], year: 2024, status: "shipped", category: "Mobile development", order: 7,
-  },
-  {
-    id: "news-dev", title: "News.Dev", tagline: "News search & category browsing",
-    description: "A Flutter news app using NewsAPI.org for current stories, search and categories.",
-    content: "A Flutter news reader powered by NewsAPI.org, with category browsing, search and a simple interface for reading current stories.\n\n[View the portfolio overview](https://tarunhasija.notion.site/tarunhasija).",
-    image: "/images/projects/news-dev.svg", imageAlt: "News.Dev project cover", imageTone: "dark",
-    githubUrl: "https://github.com/TarunHasija/News.Dev", tags: ["Flutter", "API integration"], year: 2024, status: "shipped", category: "Mobile development", order: 8,
   },
 ];

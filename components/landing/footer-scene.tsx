@@ -6,11 +6,9 @@ import {
   useRef,
   useState,
   type CSSProperties,
-  type ReactNode,
 } from "react";
 import dynamic from "next/dynamic";
 import { DiscordStatus } from "@/components/landing/discord-status";
-import { TrazoColophon } from "@/components/landing/trazo-colophon";
 import { SiteSticker } from "@/components/shared/site-sticker";
 import { footerClientConfig as footerConfig } from "@/config/site-client";
 import styles from "./footer-scene.module.css";
@@ -21,7 +19,7 @@ const FooterEarth = dynamic(
   { ssr: false },
 );
 
-export function FooterScene({ children }: { children: ReactNode }) {
+export function FooterScene() {
   const footerRef = useRef<HTMLElement>(null);
   const [footerVisible, setFooterVisible] = useState(false);
   const stackRef = useRef<HTMLDivElement>(null);
@@ -177,13 +175,6 @@ export function FooterScene({ children }: { children: ReactNode }) {
           </p>
         </div>
 
-        <div
-          data-reveal=""
-          className={`${styles.item} mt-4`}
-          style={{ "--item-delay": "480ms" } as CSSProperties}
-        >
-          <TrazoColophon />
-        </div>
       </div>
 
       <div
@@ -214,9 +205,6 @@ export function FooterScene({ children }: { children: ReactNode }) {
           </div>
         </div>
 
-        <div className="absolute inset-x-4 top-1/2 z-10 flex -translate-y-1/2 justify-center">
-          {children}
-        </div>
       </div>
     </footer>
   );
