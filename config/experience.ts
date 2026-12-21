@@ -80,4 +80,17 @@ export const experienceConfig: ExperienceItem[] = [
     ],
     order: 5,
   },
+  {
+    id: "freelance",
+    role: "Freelance Designer & Developer",
+    company: "Independent",
+    period: "Project-based",
+    summary: "Independent design and development work shaped around each project's goals, from interface concepts to implementation.",
+    highlights: [
+      "Explore product ideas through user flows, interface design, and interactive prototypes.",
+      "Build responsive interfaces and reusable components with attention to motion and detail.",
+      "Work across design and code to turn concepts into usable experiences.",
+    ],
+    order: 6,
+  },
 ];

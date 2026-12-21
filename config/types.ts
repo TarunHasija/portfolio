@@ -235,6 +235,7 @@ export interface Project {
   category: string;
 
   tags: string[];
+  previewTags?: string[];
   order: number;
   enabled?: boolean;
 }

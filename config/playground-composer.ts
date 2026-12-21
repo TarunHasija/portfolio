@@ -3,7 +3,7 @@ export const playgroundComposerConfig = {
   title: "Composer",
   placeholder: "Hi, what do you need today?",
   branches: ["Main", "Design", "Development"],
-  projects: ["project-sea", "Personal portfolio", "Explorations"],
+  projects: ["magica-mac-app", "Personal portfolio", "Explorations"],
   uploadDuration: 1100,
   uploadGap: 240,
 };

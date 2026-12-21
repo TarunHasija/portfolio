@@ -3,13 +3,21 @@
 import { experienceConfig, experienceSectionConfig } from "@/config/experience";
 import type { ExperienceItem } from "@/config/types";
 import { reveal, revealDelay, MOTION_EASE } from "@/lib/motion";
-import { BriefcaseBusiness, Plus } from "lucide-react";
+import { PenTool, Plus } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
+import Image from "next/image";
 import { useId, useState } from "react";
 
 const enabledExperience = experienceConfig
   .filter((item) => item.enabled !== false)
   .sort((a, b) => a.order - b.order);
+
+const companyIcons: Record<string, string> = {
+  Galaxy: "/images/experience/galaxy.webp",
+  Misfits: "/images/experience/misfits.webp",
+  Quickgick: "/images/experience/quickgick.webp",
+  HiCollege: "/images/experience/hicollege.webp",
+};
 
 function ExperienceEntry({ item, index }: { item: ExperienceItem; index: number }) {
   const [open, setOpen] = useState(index === 0);
@@ -33,8 +41,10 @@ function ExperienceEntry({ item, index }: { item: ExperienceItem; index: number 
           onClick={() => setOpen((value) => !value)}
           className="micro-transition flex w-full items-center gap-3 px-4 py-4 text-left hover:bg-muted/15 focus-visible:bg-muted/15 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring sm:gap-4 sm:px-6"
         >
-          <span className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-dashed bg-muted/20 text-muted-foreground transition-[transform,color] duration-200 group-hover:text-primary motion-safe:group-hover:-rotate-6 motion-reduce:transition-none">
-            <BriefcaseBusiness className="size-4" aria-hidden="true" />
+          <span className="flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-muted/20 transition-transform duration-200 motion-safe:group-hover:-rotate-6 motion-reduce:transition-none">
+            {companyIcons[item.company]
+              ? <Image src={companyIcons[item.company]} alt="" width={36} height={36} className="size-full object-cover" />
+              : <PenTool className="size-4 text-muted-foreground" aria-hidden="true" />}
           </span>
           <span className="min-w-0 flex-1">
             <span className="block text-sm font-semibold text-foreground">{item.role}</span>

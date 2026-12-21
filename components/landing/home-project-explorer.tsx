@@ -40,6 +40,9 @@ export function HomeProjectExplorer({ projects = [], title = "Work", showHeading
                   <ArrowUpRight aria-hidden="true" className="mt-0.5 size-3.5 shrink-0 text-muted-foreground transition-colors group-hover:text-primary sm:size-4" />
                 </div>
                 {subtitle && <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-muted-foreground">{subtitle}</p>}
+                {!!project.previewTags?.length && <div className="mt-2 flex flex-wrap gap-1.5" aria-label="Project categories">
+                  {project.previewTags.map((tag) => <span key={tag} className="rounded-md border border-primary/15 bg-primary/5 px-1.5 py-0.5 text-[10px] leading-tight text-muted-foreground transition-colors group-hover:border-primary/30 group-hover:text-primary sm:text-[11px]">{tag}</span>)}
+                </div>}
               </div>
             </Link>
           </li>;

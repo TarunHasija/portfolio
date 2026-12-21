@@ -42,6 +42,7 @@ export interface ProjectExplorerItem {
   githubUrl?: string;
   image?: string;
   imageAlt?: string;
+  previewTags?: string[];
   showImage?: boolean;
   enabled?: boolean;
   order?: number;

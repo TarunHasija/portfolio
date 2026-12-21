@@ -242,7 +242,7 @@ export function StarlightOnboarding({ onBack, onContinue, replaySignal = 0 }: { 
     <header className={styles.toolbar}>
       <button type="button" aria-label="Back from Starlights" onClick={onBack} className={styles.back} disabled={!onBack}>
         <svg aria-hidden="true" className={styles.backIcon} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-          <path d="m14 6-6 6 6 6M8 12h12" />
+          <path d="m15 5-7 7 7 7" />
         </svg>
       </button>
     </header>

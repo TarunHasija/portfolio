@@ -25,8 +25,8 @@ import type { ReactElement } from "react";
 import { Suspense } from "react";
 import type { ProjectExplorerItem } from "@/components/project-explorer";
 
-/* The work grid never reads case-study content, tags, or status, so those
-   fields stay on the server instead of crossing the client boundary. */
+/* Keep full case-study content and technical tags on the server; the work grid
+   receives only the short category labels it renders. */
 const explorerProjects: ProjectExplorerItem[] = projectsConfig.map(
   (project) => ({
     id: project.id,
@@ -39,6 +39,7 @@ const explorerProjects: ProjectExplorerItem[] = projectsConfig.map(
     githubUrl: project.githubUrl,
     image: project.image,
     imageAlt: project.imageAlt,
+    previewTags: project.previewTags,
     enabled: project.enabled,
     order: project.order,
   }),
