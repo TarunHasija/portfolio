@@ -92,9 +92,9 @@ async function syncIcon(project) {
         ? bytes
         : await sharp(bytes, { limitInputPixels: 4_194_304 })
           .resize(48, 48, { fit: "contain", background: "transparent" })
-          .png()
+          .webp({ lossless: true })
           .toBuffer();
-      const filename = `${project.id}.${isIco ? "ico" : "png"}`;
+      const filename = `${project.id}.${isIco ? "ico" : "webp"}`;
       await replaceFile(new URL(filename, iconDirectory), icon);
       console.log(`${project.title}: ${href} → ${filename}`);
       return [project.id, `/images/project-favicons/${filename}`];

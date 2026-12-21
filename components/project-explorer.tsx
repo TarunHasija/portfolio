@@ -55,7 +55,7 @@ const defaultSampleProjects: ProjectExplorerItem[] = [
     status: "building",
     category: "ai-tool",
     href: "https://zeno.example.com",
-    image: "/zeno.png",
+    image: "/zeno.webp",
   },
   {
     id: "gridly",
@@ -72,7 +72,7 @@ const defaultSampleProjects: ProjectExplorerItem[] = [
     status: "shipped",
     category: "webgl",
     href: "https://rixel.example.com",
-    image: "/rixel.png",
+    image: "/rixel.webp",
   },
   {
     id: "aura",

@@ -41,7 +41,7 @@ User-supplied SVG assets live at `public/images/blink-emoji.svg` and `public/ima
 
 ## Layout and spacing
 
-- The centered site frame uses `--frame-max-w: 48rem` (768px at a 16px root size). Shared header, surface, gutters and floating controls read the same variable.
+- The centered site frame uses `--frame-max-w: 56rem` (896px at a 16px root size). Shared header, surface, gutters and floating controls read the same variable.
 - Frame and section boundaries use subtle 1px borders. Dashed separators are part of the reference's visual language.
 - The homepage is a vertical composition with `gap-y-4` (16px). Its main surface is `bg-background`; the surrounding frame uses `bg-muted/20`.
 - Common horizontal insets are `px-4` (16px), `px-4.5` (18px) and `px-6` (24px). Match the surrounding section rather than imposing a new global inset.

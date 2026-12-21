@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { animate, cubicBezier, motion, useAnimationFrame, useMotionValue, useReducedMotion, useTransform, type MotionValue } from "motion/react";
+import { animate, cubicBezier, motion, useMotionValue, useReducedMotion, useTransform, type MotionValue } from "motion/react";
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { starlightConfig, starlightPieces, type StarlightPiece } from "@/config/starlight";
 import styles from "./starlight-onboarding.module.css";
@@ -108,6 +108,7 @@ function ArtworkPiece({ piece, elapsed, reduced }: { piece: StarlightPiece; elap
 }
 
 export function StarlightArtwork({ replaySignal = 0 }: { replaySignal?: number }) {
+  const artwork = useRef<HTMLDivElement>(null);
   const [ready, setReady] = useState(false);
   const elapsed = useMotionValue(0);
   const epoch = useRef<number | null>(null);
@@ -169,13 +170,49 @@ export function StarlightArtwork({ replaySignal = 0 }: { replaySignal?: number }
     return () => { cancelled = true; playback.forEach((animation) => animation.stop()); };
   }, [ready, replaySignal, reduced, elapsed, visibility, resetX]);
 
-  useAnimationFrame((time) => {
-    if (!ready || reduced || resetting.current) return;
-    if (epoch.current === null) epoch.current = time;
-    elapsed.set(time - epoch.current);
-  });
+  useEffect(() => {
+    const node = artwork.current;
+    if (!node) return;
+    node.dataset.motionActive = "false";
+    if (!ready || reduced) return;
 
-  return <motion.div className={styles.artwork} data-starlight-artwork="" data-ready={ready} data-reduced-motion={reduced}
+    let frame = 0;
+    let visible = false;
+    const tick = (time: number) => {
+      frame = 0;
+      if (!visible || document.hidden) return;
+      if (!resetting.current) {
+        // Resume at the same phase after leaving the viewport or backgrounding
+        // the tab. Replay still resets the shared timeline to zero above.
+        if (epoch.current === null) epoch.current = time - elapsed.get();
+        elapsed.set(time - epoch.current);
+      }
+      frame = requestAnimationFrame(tick);
+    };
+    const sync = () => {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      epoch.current = null;
+      const playing = visible && !document.hidden;
+      node.dataset.motionActive = String(playing);
+      if (playing) frame = requestAnimationFrame(tick);
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    });
+    observer.observe(node);
+    document.addEventListener("visibilitychange", sync);
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", sync);
+      epoch.current = null;
+      node.dataset.motionActive = "false";
+    };
+  }, [ready, reduced, elapsed]);
+
+  return <motion.div ref={artwork} className={styles.artwork} data-starlight-artwork="" data-ready={ready} data-reduced-motion={reduced}
     style={{ opacity: visibility, x: resetX }}>
     {starlightPieces.map((piece) => <ArtworkPiece key={piece.id} piece={piece} elapsed={elapsed} reduced={reduced} />)}
   </motion.div>;
@@ -204,7 +241,9 @@ export function StarlightOnboarding({ onBack, onContinue, replaySignal = 0 }: { 
   return <section className={styles.page} data-starlight-page="" aria-label="Starlights onboarding">
     <header className={styles.toolbar}>
       <button type="button" aria-label="Back from Starlights" onClick={onBack} className={styles.back} disabled={!onBack}>
-        <span aria-hidden="true" className={styles.backIcon} />
+        <svg aria-hidden="true" className={styles.backIcon} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+          <path d="m14 6-6 6 6 6M8 12h12" />
+        </svg>
       </button>
     </header>
     <div className={styles.body}>

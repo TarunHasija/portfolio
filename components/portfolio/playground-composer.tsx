@@ -1,24 +1,25 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
-import { ArrowUp, Check, ChevronDown, Folder, GitBranch, Mic, X } from "lucide-react";
+import { TbArrowUp as ArrowUp, TbCheck as Check, TbChevronDown as ChevronDown, TbFolder as Folder, TbGitBranch as GitBranch, TbMicrophone as Mic, TbX as X } from "react-icons/tb";
 import { DropdownMenu } from "radix-ui";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { AddMenu, PermissionPicker, PluginGlyph } from "./composer-menus";
+import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from "motion/react";
+import { AddMenu, ComposerToolShortcuts, PluginGlyph } from "./composer-menus";
 import Image from "next/image";
 import { playgroundComposerConfig as config } from "@/config/playground-composer";
 import styles from "./playground-composer.module.css";
+import { MeetingMinutes } from "./meeting-minutes";
+import { ComposerWaveform } from "./composer-waveform";
 
 type Attachment = { id: string; name: string; src?: string; kind: "image" | "document" | "spreadsheet" | "presentation" | "code" | "video"; progress: number; landed?: boolean };
 const samples: Attachment[] = [
-  { id: "sample-cat", name: "cat.jpg", src: "/images/composer/attachment-cat.jpg", kind: "image", progress: 100 },
+  { id: "sample-cat", name: "cat.jpg", src: "/images/composer/attachment-cat.webp", kind: "image", progress: 100 },
   { id: "sample-document", name: "payrollz-2026.docx", kind: "document", progress: 0 },
 ];
 
 export function useComposerState(interactive: boolean) {
   const [branch, setBranch] = useState<string>(config.branches[0]);
   const [project, setProject] = useState<string>(config.projects[0]);
-  const [permission, setPermission] = useState<string>(config.permissions[0]);
   const [text, setText] = useState("");
   const [files, setFiles] = useState<Attachment[]>(samples);
   const [status, setStatus] = useState("");
@@ -75,14 +76,14 @@ export function useComposerState(interactive: boolean) {
     urls.current.forEach((url) => URL.revokeObjectURL(url)); urls.current.clear(); setFiles([]);
   }
 
-  return { branch, setBranch, project, setProject, permission, setPermission, text, setText, files, attach, remove, clear, status, setStatus, goalEnabled, setGoalEnabled, goal, setGoal };
+  return { branch, setBranch, project, setProject, text, setText, files, attach, remove, clear, status, setStatus, goalEnabled, setGoalEnabled, goal, setGoal };
 }
 
 type ChoiceProps = { label: string; value: string; options: readonly string[]; onChange: (value: string) => void; icon?: React.ReactNode; chevron?: boolean; className?: string };
 function Choice({ label, value, options, onChange, icon, chevron = false, className = "" }: ChoiceProps) {
   return <DropdownMenu.Root>
     <DropdownMenu.Trigger className={`${styles.choice} ${className}`} aria-label={label}>{icon}<span>{value}</span>{chevron && <ChevronDown className={styles.chevron} />}</DropdownMenu.Trigger>
-    <DropdownMenu.Portal><DropdownMenu.Content className={styles.menu} align="start" sideOffset={8} collisionPadding={12}>
+    <DropdownMenu.Portal><DropdownMenu.Content className={styles.menu} side="top" align="start" sideOffset={8} collisionPadding={12}>
       <DropdownMenu.Label className={styles.menuLabel}>{label}</DropdownMenu.Label>
       <DropdownMenu.RadioGroup value={value} onValueChange={onChange}>{options.map((option) => <DropdownMenu.RadioItem className={styles.menuItem} key={option} value={option}>
         <span>{option}</span><DropdownMenu.ItemIndicator className={styles.check}><Check size={16} /></DropdownMenu.ItemIndicator>
@@ -109,11 +110,13 @@ export function PlaygroundComposer({ state, staticPreview = false }: { state: Re
   const id = useId();
   const [dragging, setDragging] = useState(false);
   const [voice, setVoice] = useState(false);
+  const [meetingOpen, setMeetingOpen] = useState(false);
   const [sent, setSent] = useState(false);
   const reduced = useReducedMotion();
   useEffect(() => { if (!sent) return; const timer = setTimeout(() => setSent(false), 900); return () => clearTimeout(timer); }, [sent]);
   const files = staticPreview ? samples : state.files;
   const canSend = Boolean(state.text.trim() || state.files.length) && state.files.every((file) => file.progress === 100);
+  const addPlugin = (name: string) => state.attach([new File(["Local preview file"], name, { type: "application/octet-stream" })]);
 
   function submit(event?: FormEvent) {
     event?.preventDefault();
@@ -126,16 +129,18 @@ export function PlaygroundComposer({ state, staticPreview = false }: { state: Re
   }
 
   return <div className={styles.stage} data-composer="" data-static={staticPreview} inert={staticPreview || undefined} aria-hidden={staticPreview || undefined}>
-    <form className={styles.composer} aria-label="Task composer" onSubmit={submit}
+    <LayoutGroup id={id}><motion.div layout={!staticPreview && !reduced} className={styles.composerMorph} transition={reduced ? { duration: 0 } : { type: "spring", stiffness: 320, damping: 36, mass: 1 }}>
+    <AnimatePresence initial={false} mode="popLayout">
+    {meetingOpen && !staticPreview ? <motion.div key="meeting" layout="position" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: reduced ? 0 : 0.16 }}><MeetingMinutes surfaceId={`${id}-surface`} onClose={() => setMeetingOpen(false)} /></motion.div> : <motion.form key="composer" layout="position" initial={false} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: reduced ? 0 : 0.16 }} className={styles.composer} aria-label="Task composer" onSubmit={submit}
       onDragOver={(event) => { if (event.dataTransfer.types.includes("Files")) { event.preventDefault(); setDragging(true); } }}
       onDragLeave={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node)) setDragging(false); }}
       onDrop={(event) => { event.preventDefault(); setDragging(false); state.attach(Array.from(event.dataTransfer.files)); }} data-dragging={dragging}>
       <div className={styles.projectBar}>
         <Choice label="Choose branch" value={staticPreview ? config.branches[0] : state.branch} options={config.branches} onChange={state.setBranch} icon={<GitBranch />} />
         <Choice label="Choose project" value={staticPreview ? config.projects[0] : state.project} options={config.projects} onChange={state.setProject} icon={<Folder />} />
-        <span className={styles.usage} title="Sample context usage: 57%"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" /><circle cx="10" cy="10" r="7" pathLength="100" strokeDasharray="57 100" /></svg>{config.contextUsage}%</span>
       </div>
-      <div className={styles.inputPanel}>
+      <motion.div layoutId={staticPreview ? undefined : `${id}-surface`} transition={reduced ? { duration: 0 } : { type: "spring", stiffness: 320, damping: 36, mass: 1 }} className={styles.inputPanel}>
+        <motion.div layout="position">
         <AnimatePresence initial={!staticPreview}>{files.some((file) => file.landed !== false) && <motion.ul className={styles.files} aria-label="Attachments" initial={staticPreview ? false : { height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0, marginBottom: 0 }} transition={{ duration: reduced || staticPreview ? 0 : .22 }}>
           <AnimatePresence initial={!staticPreview} mode="popLayout">{files.filter((file) => file.landed !== false).map((file) => <AttachmentTile key={file.id} frozen={staticPreview} file={file} onRemove={() => state.remove(file.id)} />)}</AnimatePresence>
         </motion.ul>}</AnimatePresence>
@@ -146,11 +151,16 @@ export function PlaygroundComposer({ state, staticPreview = false }: { state: Re
           onPaste={(event) => { const images = Array.from(event.clipboardData.files); if (images.length) { event.preventDefault(); state.attach(images); } }} />
         <div className={styles.toolbar}>
           <div className={styles.leftActions}>
-            <AddMenu onFiles={() => inputRef.current?.click()} goal={state.goalEnabled} onGoal={() => state.setGoalEnabled(!state.goalEnabled)} onPlan={() => state.setPermission("Plan mode")} onPlugin={(name) => state.attach([new File(["Local preview file"], name, { type: "application/octet-stream" })])} />
+            <div className={styles.toolShortcuts}>
+              <AddMenu onFiles={() => inputRef.current?.click()} goal={state.goalEnabled} onGoal={() => state.setGoalEnabled(!state.goalEnabled)} onPlan={() => state.setStatus("Plan mode selected for this preview.")} onSkills={(name) => state.setStatus(`${name} skill selected for this preview.`)} onPlugin={addPlugin} />
+              <ComposerToolShortcuts onContext={(name, content) => state.attach([new File([content], name, { type: "text/markdown" })])} onStatus={state.setStatus} />
+            </div>
             <input ref={inputRef} type="file" multiple hidden aria-label="Attachments" onChange={(event) => { state.attach(Array.from(event.target.files || [])); event.target.value = ""; }} />
-            <PermissionPicker value={staticPreview ? config.permissions[0] : state.permission} onChange={state.setPermission} />
           </div>
           <div className={styles.rightActions}>
+            <button type="button" className={`${styles.iconButton} ${styles.toolButton}`} aria-label="Meeting minutes" title="Meeting minutes" onClick={() => setMeetingOpen(true)}>
+              <ComposerWaveform className={styles.audioLines} />
+            </button>
             <button type="button" className={`${styles.iconButton} ${styles.mic}`} aria-label="Voice input" aria-pressed={voice} title="Voice preview — microphone off" onClick={() => { setVoice(!voice); state.setStatus(voice ? "Voice preview stopped." : "Voice animation preview. Microphone is off."); }}>
               <AnimatePresence initial={false} mode="wait"><motion.span key={voice ? "wave" : "mic"} className={styles.micContent} initial={{ opacity: 0, filter: "blur(4px)", scale: .8 }} animate={{ opacity: 1, filter: "blur(0px)", scale: 1 }} exit={{ opacity: 0, filter: "blur(4px)", scale: .8 }} transition={{ duration: reduced ? 0 : .15 }}>
                 {voice ? <span className={styles.voiceWave} aria-hidden="true">{[8,15,11,14].map((height, i) => <i key={i} style={{ height, animationDuration: `${[.9,.7,1.05,.8][i]}s`, animationDelay: `${[-.4,-.15,-.6,-.3][i]}s` }} />)}</span> : <Mic />}
@@ -159,8 +169,10 @@ export function PlaygroundComposer({ state, staticPreview = false }: { state: Re
             <button type="submit" className={`${styles.iconButton} ${styles.send}`} aria-label="Send task" title="Send task" disabled={!staticPreview && !canSend && !sent}><AnimatePresence initial={false} mode="wait"><motion.span className={styles.micContent} key={sent ? "sent" : "send"} initial={{ opacity: 0, y: 4, filter: "blur(3px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} exit={{ opacity: 0, y: -4, filter: "blur(3px)" }} transition={{ duration: reduced ? 0 : .12 }}>{sent ? <Check /> : <ArrowUp />}</motion.span></AnimatePresence></button>
           </div>
         </div>
-      </div>
-    </form>
+        </motion.div>
+      </motion.div>
+    </motion.form>}
+    </AnimatePresence></motion.div></LayoutGroup>
     {!staticPreview && <p className={styles.status} role="status">{state.status}</p>}
   </div>;
 }

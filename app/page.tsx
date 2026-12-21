@@ -8,7 +8,6 @@ import { Footer } from "@/components/landing/footer";
 import { GitHubSection } from "@/components/landing/github-section";
 import { Hero } from "@/components/landing/hero";
 import { HeroDecorations } from "@/components/landing/hero-decorations";
-import { Insights } from "@/components/landing/insights";
 import { ProfileBanner } from "@/components/landing/profile-banner";
 import { HomeProjectExplorer } from "@/components/landing/home-project-explorer";
 import { HomeSectionRail } from "@/components/landing/home-section-rail";
@@ -65,7 +64,6 @@ const staticSections: Partial<
   bookmarks: () => <Bookmarks />,
   bookshelf: () => <Bookshelf books={getEnabledBooks()} />,
   certifications: () => <Certifications />,
-  insights: () => <Insights />,
 };
 
 export default function Home() {

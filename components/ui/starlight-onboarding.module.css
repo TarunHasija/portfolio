@@ -3,9 +3,11 @@
 
 .page { --starlight-surface: #fff; --starlight-text: #1b1b1b; --starlight-secondary: #595959; --starlight-button-stroke: #d9d9d9; width: 402px; height: 812px; display: flex; flex-direction: column; overflow: hidden; background: var(--starlight-surface); color: var(--starlight-text); font-family: "HiCollege Outfit", sans-serif; font-weight: 400; line-height: 1.2; letter-spacing: 0; }
 :global(.dark) .page { --starlight-surface: #1e1e1e; --starlight-text: #fff; --starlight-secondary: #9a9a9a; --starlight-button-stroke: #606060; }
-.toolbar { display: flex; align-items: center; height: 40px; flex: 0 0 40px; }
-.page .back { display: grid; place-items: center; margin-left: 9px; width: 48px; height: 40px; padding: 0; border: 0; background: none; color: var(--starlight-text); cursor: pointer; }
-.backIcon { display: block; width: 18px; height: 18px; background: currentColor; mask: url("/images/hicollege/starlight/figma-back.svg") center / contain no-repeat; }
+.toolbar { display: flex; align-items: center; height: 48px; flex: 0 0 48px; }
+.page .back { display: grid; place-items: center; margin-left: 9px; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--starlight-text); cursor: pointer; touch-action: manipulation; }
+.backIcon { display: block; width: 24px; height: 24px; pointer-events: none; }
+.page .back:hover { background: color-mix(in srgb, var(--starlight-text) 8%, transparent); }
+.page .back:active { background: color-mix(in srgb, var(--starlight-text) 14%, transparent); }
 .body { display: flex; flex: 1; min-height: 0; flex-direction: column; padding: 0 24px; text-align: center; }
 .artworkViewport { position: relative; flex: 1; min-height: 0; }
 .artworkFit { position: absolute; left: calc(50% - 7px); top: calc(50% + 25px); width: 352px; height: 288px; }

@@ -5,9 +5,7 @@ import {
 import { vibeCards } from "@/config/vibe-coding";
 import Link from "next/link";
 import { ArrowUpRightCircle } from "@/components/shared/site-icons";
-import { ComposerPreview } from "./composer-preview";
-import { UserCardDemo } from "@/components/portfolio/user-card-demo";
-import { StarlightDemo } from "@/components/portfolio/starlight-demo";
+import { HomeDemoPreview } from "./home-demo-preview";
 
 export function ComponentHighlights() {
   // Feature real Playground entries; untitled slots are still works in progress.
@@ -18,45 +16,49 @@ export function ComponentHighlights() {
     <section className="border-t border-dashed">
       <h2 className="section-heading">{componentsSectionConfig.title}</h2>
 
-      <div className={`grid grid-cols-1 sm:grid-cols-2${preview.length === 0 ? " min-h-24" : ""}`}>
+      <div data-component-highlights-grid="" className={`-mb-px grid grid-cols-1 border-t border-border [&>*]:border-b [&>*]:border-border sm:grid-cols-2${preview.length > 1 ? " sm:[&>*:nth-child(odd)]:border-r" : ""}${preview.length === 0 ? " min-h-24" : ""}`}>
         {preview.map((component) => {
+          if (component.demo === "folder-stack") {
+            return (
+              <div key={component.id} className="group/highlight relative min-w-0 overflow-hidden bg-muted/10">
+                <HomeDemoPreview demo="folder-stack" />
+                <Link href={`${componentsSectionConfig.href}#${component.id}`} className="absolute inset-0 flex items-end justify-between p-4 text-sm font-medium transition-colors group-hover/highlight:text-primary focus-visible:text-primary focus-visible:outline-2 focus-visible:outline-ring">
+                  <span className="flex flex-col gap-1"><span>{component.title}</span><span className="text-xs font-normal text-muted-foreground">{component.attribution}</span></span><ArrowUpRightCircle aria-hidden="true" className="size-4" />
+                </Link>
+              </div>
+            );
+          }
           if (component.demo === "starlight") {
             return (
-              <div key={component.id} className="relative min-w-0 overflow-hidden border-t border-border/50 bg-muted/10">
-                <div className="h-80"><StarlightDemo staticPreview /></div>
-                <Link href={`${componentsSectionConfig.href}#${component.id}`} className="absolute inset-0 flex items-end justify-between p-4 text-sm font-medium hover:text-primary focus-visible:outline-2 focus-visible:outline-ring">
-                  {component.title}<ArrowUpRightCircle aria-hidden="true" className="size-4" />
+              <div key={component.id} className="group/highlight relative min-w-0 overflow-hidden bg-muted/10">
+                <HomeDemoPreview demo="starlight" />
+                <Link href={`${componentsSectionConfig.href}#${component.id}`} className="absolute inset-0 flex items-end justify-between p-4 text-sm font-medium transition-colors group-hover/highlight:text-primary focus-visible:text-primary focus-visible:outline-2 focus-visible:outline-ring">
+                  <span className="flex flex-col gap-1"><span>{component.title}</span><span className="text-xs font-normal text-muted-foreground">{component.attribution}</span></span><ArrowUpRightCircle aria-hidden="true" className="size-4" />
                 </Link>
               </div>
             );
           }
           if (component.demo === "user-card") {
             return (
-              <div key={component.id} className="relative min-w-0 border-t border-border/50 bg-muted/10">
-                <div className="flex h-80 items-center">
-                  <UserCardDemo compact />
-                </div>
-                <Link href={`${componentsSectionConfig.href}#${component.id}`} className="flex items-center justify-between gap-2 px-4 pb-4 text-sm font-medium hover:text-primary focus-visible:outline-2 focus-visible:outline-ring">
-                  {component.title}<ArrowUpRightCircle aria-hidden="true" className="size-4" />
+              <div key={component.id} className="group/highlight relative min-w-0 bg-muted/10">
+                <HomeDemoPreview demo="user-card" />
+                <Link href={`${componentsSectionConfig.href}#${component.id}`} className="flex items-center justify-between gap-2 px-4 pb-4 text-sm font-medium transition-colors group-hover/highlight:text-primary focus-visible:text-primary focus-visible:outline-2 focus-visible:outline-ring">
+                  <span className="flex flex-col gap-1"><span>{component.title}</span><span className="text-xs font-normal text-muted-foreground">{component.attribution}</span></span><ArrowUpRightCircle aria-hidden="true" className="size-4" />
                 </Link>
               </div>
             );
           }
           if (component.demo === "composer") {
             return (
-              <div key={component.id} className={`group relative min-w-0 overflow-hidden border-t border-border/50 bg-muted/10${preview.length === 1 ? " sm:col-span-2" : ""}`}>
-                <div className="h-80">
-                  <div className="h-full w-full scale-[0.8]">
-                    <ComposerPreview />
-                  </div>
-                </div>
+              <div key={component.id} className={`group/highlight relative min-w-0 overflow-hidden bg-muted/10${preview.length === 1 ? " sm:col-span-2" : ""}`}>
+                <HomeDemoPreview demo="composer" />
                 <Link
                   href={`${componentsSectionConfig.href}#${component.id}`}
-                  aria-label="Explore Composer in the Playground"
-                  className="absolute inset-0 flex items-end justify-between p-4 outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+                  aria-label="Explore Magica Composer in the Playground"
+                  className="absolute inset-0 flex items-end justify-between p-4 transition-colors group-hover/highlight:text-primary focus-visible:text-primary outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
                 >
-                  <span className="text-sm font-medium">{component.title}</span>
-                  <ArrowUpRightCircle aria-hidden="true" className="size-4 text-muted-foreground transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5" />
+                  <span className="flex flex-col gap-1 text-sm font-medium"><span>{component.title}</span><span className="text-xs font-normal text-muted-foreground">{component.attribution}</span></span>
+                  <ArrowUpRightCircle aria-hidden="true" className="size-4" />
                 </Link>
               </div>
             );

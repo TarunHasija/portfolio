@@ -41,7 +41,7 @@ export const userCardExample = {
   name: "Tarun Hasija",
   work: {
     subtitle: "Product designer",
-    stickerSrc: "/images/hicollege/work-sticker.png",
+    stickerSrc: "/images/hicollege/work-sticker.webp",
     rows: [
       { icon: "skill", text: "UI/UX design" },
       { icon: "skill", text: "Creative coding" },
@@ -52,7 +52,7 @@ export const userCardExample = {
   },
   fun: {
     subtitle: "Always up for a little adventure",
-    stickerSrc: "/images/hicollege/fun-sticker.png",
+    stickerSrc: "/images/hicollege/fun-sticker.webp",
     rows: [
       { icon: "music", text: "The Weeknd" },
       { icon: "movie", text: "Interstellar" },
@@ -160,7 +160,7 @@ export function HiCollegeUserCard({
                 <div className={styles.content}>
                   <header className={styles.header}>
                     <div className={styles.avatarRing}>
-                      <Image src={face.avatarSrc ?? "/images/hicollege/avatar.png"} alt="" width={64} height={64} unoptimized className={styles.avatar} />
+                      <Image src={face.avatarSrc ?? "/images/hicollege/avatar.webp"} alt="" width={64} height={64} unoptimized className={styles.avatar} />
                       {face.stickerSrc && <Image src={face.stickerSrc} alt="" width={36} height={36} unoptimized className={styles.sticker} />}
                     </div>
                     <h3 className={styles.name} title={name}>{name}</h3>
@@ -184,8 +184,8 @@ export function HiCollegeUserCard({
                 </div>
                 </div>
                 <button ref={(node) => { flipControls.current[faceMode] = node; }} type="button" className={styles.modeSwitch} onClick={flip} aria-label={`Switch to ${faceMode === "work" ? "Fun" : "Work"} Mode`} aria-pressed={faceMode === "fun"} title={`${faceMode === "work" ? "Work" : "Fun"} Mode selected — flip card`}>
-                  <Image src={`/images/hicollege/${faceMode}-mode.png`} alt="" width={20} height={20} unoptimized />
-                  <Image src={`/images/hicollege/${faceMode === "work" ? "fun" : "work"}-mode.png`} alt="" width={20} height={20} unoptimized />
+                  <Image src={`/images/hicollege/${faceMode}-mode.webp`} alt="" width={20} height={20} unoptimized />
+                  <Image src={`/images/hicollege/${faceMode === "work" ? "fun" : "work"}-mode.webp`} alt="" width={20} height={20} unoptimized />
                 </button>
               </section>
             );

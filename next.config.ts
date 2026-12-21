@@ -40,7 +40,7 @@ const nextConfig: NextConfig = {
     "/**/opengraph-image": ["./public/images/og/clouds.png", "./public/favicon.svg"],
   },
   images: {
-    formats: ["image/avif", "image/webp"],
+    formats: ["image/webp"],
     remotePatterns: [
       { hostname: "i.scdn.co" },
       { hostname: "cdn.discordapp.com" },

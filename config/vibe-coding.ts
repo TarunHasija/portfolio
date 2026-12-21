@@ -6,8 +6,9 @@ export type BentoCard = {
   placement: string;
   title?: string;
   summary?: string;
+  attribution?: string;
   icon?: ComponentIcon;
-  demo?: "composer" | "user-card" | "starlight";
+  demo?: "composer" | "user-card" | "starlight" | "folder-stack";
   content: ReactNode;
   expandedContent: ReactNode;
   details: ReactNode;
@@ -21,7 +22,8 @@ const emptyCard = (id: string, placement: string): BentoCard => ({
 export const vibeCards: BentoCard[] = [
   {
     ...emptyCard("vibe-1", "vibe-one"),
-    title: "Composer",
+    title: "Magica Composer",
+    attribution: "For Magica",
     summary: "An interactive composer with attachments, contextual menus, and thoughtful motion.",
     icon: "prompt",
     demo: "composer",
@@ -29,6 +31,7 @@ export const vibeCards: BentoCard[] = [
   {
     ...emptyCard("vibe-2", "vibe-two"),
     title: "HiCollege UserCard",
+    attribution: "For HiCollege",
     summary: "Two sides of a personality: a light Work face and a dark Fun face with a 3D flip.",
     icon: "reactions",
     demo: "user-card",
@@ -36,11 +39,19 @@ export const vibeCards: BentoCard[] = [
   {
     ...emptyCard("vibe-3", "vibe-three"),
     title: "Starlights",
+    attribution: "For HiCollege",
     summary: "An animated onboarding collage with staggered entrances, floating artwork, and spring interactions.",
     icon: "sparkles",
     demo: "starlight",
   },
-  emptyCard("vibe-4", "vibe-four"),
+  {
+    ...emptyCard("vibe-4", "vibe-four"),
+    title: "Folder Stack",
+    attribution: "Miscellaneous",
+    summary: "A colorful folder stack with individual hover lifts and tactile interactions.",
+    icon: "folder",
+    demo: "folder-stack",
+  },
   emptyCard("vibe-5", "vibe-five"),
   emptyCard("vibe-6", "vibe-six"),
 ];

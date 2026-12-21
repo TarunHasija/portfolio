@@ -30,7 +30,7 @@ export function HomeProjectExplorer({ projects = [], title = "Work", showHeading
               className="group block h-full rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background">
               <div className="relative aspect-[8/5] overflow-hidden rounded-xl bg-muted">
                 {project.image ? <Image src={project.image} alt={project.imageAlt ?? project.title} fill
-                  sizes="(max-width: 768px) calc((100vw - 48px) / 2), 350px"
+                  sizes="(max-width: 639px) calc((100vw - 50px) / 2), (max-width: 896px) calc((100vw - 70px) / 2), 414px"
                   className="object-cover transition-transform duration-300 ease-out motion-safe:group-hover:scale-[1.025] motion-safe:group-focus-visible:scale-[1.025] motion-reduce:transition-none" />
                   : <span className="absolute inset-0 grid place-items-center bg-muted px-4 text-center text-sm font-medium text-foreground">{project.title}</span>}
               </div>

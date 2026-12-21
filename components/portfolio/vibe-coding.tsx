@@ -11,6 +11,7 @@ import styles from "./vibe-coding.module.css";
 import { PlaygroundComposer, useComposerState } from "./playground-composer";
 import { UserCardDemo } from "./user-card-demo";
 import { StarlightDemo } from "./starlight-demo";
+import { FolderStackDemo } from "./folder-stack-demo";
 
 export function VibeCoding() {
   const [selected, setSelected] = useState<BentoCard | null>(null);
@@ -53,7 +54,7 @@ export function VibeCoding() {
                       <button
                         type="button"
                         className={styles["demo-launch"]}
-                        aria-label="Open Composer"
+                        aria-label={`Open ${card.title}`}
                         aria-haspopup="dialog"
                         onClick={(event) => {
                           triggerRef.current = event.currentTarget;
@@ -61,9 +62,9 @@ export function VibeCoding() {
                         }}
                       ><span className={styles["card-open-icon"]}><ArrowUpRight size={18} strokeWidth={1.5} /></span></button>
                     </>
-                  ) : card.demo === "user-card" || card.demo === "starlight" ? (
+                  ) : card.demo === "user-card" || card.demo === "starlight" || card.demo === "folder-stack" ? (
                     <>
-                      {card.demo === "user-card" ? <UserCardDemo staticPreview /> : <StarlightDemo staticPreview />}
+                      {card.demo === "user-card" ? <UserCardDemo staticPreview /> : card.demo === "folder-stack" ? <FolderStackDemo staticPreview /> : <StarlightDemo staticPreview />}
                       <button type="button" className={styles["demo-launch"]} aria-label={`Open ${card.title}`} aria-haspopup="dialog" onClick={(event) => {
                         triggerRef.current = event.currentTarget;
                         setSelected(card);
@@ -84,7 +85,7 @@ export function VibeCoding() {
                     <span className={styles["card-open-icon"]} aria-hidden="true"><ArrowUpRight size={18} strokeWidth={1.5} /></span>
                   </button>
                   )}
-                  {card.title && <span className={styles["card-title"]}>{card.title}</span>}
+                  {card.title && <span className={styles["card-title"]}>{card.title}{card.attribution && <span className="mt-1 block text-xs font-normal text-muted-foreground">{card.attribution}</span>}</span>}
                 </div>
               </motion.article>
             ))}
@@ -127,9 +128,9 @@ export function VibeCoding() {
                           <div className={styles["preview-content"]}>{selected.demo === "composer" ? <PlaygroundComposer state={composerState} /> : selected.demo === "user-card" ? <UserCardDemo /> : selected.demo === "starlight" ? <StarlightDemo replaySignal={starlightReplay} onBack={() => setSelected(null)} onContinue={() => {
                             const userCard = vibeCards.find((card) => card.demo === "user-card");
                             if (userCard) setSelected(userCard);
-                          }} /> : selected.expandedContent}</div>
+                          }} /> : selected.demo === "folder-stack" ? <FolderStackDemo /> : selected.expandedContent}</div>
                         </div>
-                        <aside className={styles["preview-details"]} aria-label="Card details">{selected.demo === "composer" ? <div className="space-y-3 text-sm"><h2 className="font-medium">Composer</h2><p className="text-muted-foreground leading-relaxed">Choose a branch, project, and permissions. Add files or drop them into the composer. Enter sends; Shift + Enter adds a new line.</p><p className="text-muted-foreground leading-relaxed">A local demo with simulated attachment preparation and sample context usage. AI, uploads, and microphone input are not connected.</p></div> : selected.demo === "user-card" ? <div className="space-y-3 text-sm"><h2 className="font-medium">HiCollege UserCard</h2><p className="leading-relaxed text-muted-foreground">A profile with two sides. Use the emoji switch to flip between Work and Fun. The card also follows the site theme.</p><p className="leading-relaxed text-muted-foreground">Try View Profile and Send Wave. This preview uses illustrative data and local feedback.</p></div> : selected.demo === "starlight" ? <div className="space-y-3 text-sm"><h2 className="font-medium">Starlights</h2><p className="leading-relaxed text-muted-foreground">A playful introduction from HiCollege. Press and hold the hand, microphone, or like decoration, then release to feel the spring.</p><p className="leading-relaxed text-muted-foreground">Let’s get in opens the UserCard preview.</p><button type="button" className={styles["replay-button"]} onClick={() => setStarlightReplay((value) => value + 1)}>Replay entrance</button></div> : selected.details}</aside>
+                        <aside className={styles["preview-details"]} aria-label="Card details">{selected.attribution && <p className="mb-3 text-xs text-muted-foreground">{selected.attribution}</p>}{selected.demo === "folder-stack" ? <div className="space-y-3 text-sm"><h2 className="font-medium">Folder Stack</h2><p className="leading-relaxed text-muted-foreground">Browse a little color. Hover over each folder to lift it from the box, then move away to let it settle back.</p><p className="leading-relaxed text-muted-foreground">Tap a folder to hold it up, or use Tab and Enter. Reset puts it back. A personal exploration of playful file organization and hover interactions.</p></div> : selected.demo === "composer" ? <div className="space-y-3 text-sm"><h2 className="font-medium">Magica Composer</h2><p className="text-muted-foreground leading-relaxed">Choose a branch and project. Try plugins, project context, connectors, and task instructions. Add files or drop them into the composer. Enter sends; Shift + Enter adds a new line.</p><p className="text-muted-foreground leading-relaxed">A local demo with simulated attachment preparation. AI, uploads, and microphone input are not connected.</p></div> : selected.demo === "user-card" ? <div className="space-y-3 text-sm"><h2 className="font-medium">HiCollege UserCard</h2><p className="leading-relaxed text-muted-foreground">A profile with two sides. Use the emoji switch to flip between Work and Fun. The card also follows the site theme.</p><p className="leading-relaxed text-muted-foreground">Try View Profile and Send Wave. This preview uses illustrative data and local feedback.</p></div> : selected.demo === "starlight" ? <div className="space-y-3 text-sm"><h2 className="font-medium">Starlights</h2><p className="leading-relaxed text-muted-foreground">A playful introduction from HiCollege. Press and hold the hand, microphone, or like decoration, then release to feel the spring.</p><p className="leading-relaxed text-muted-foreground">Let’s get in opens the UserCard preview.</p><button type="button" className={styles["replay-button"]} onClick={() => setStarlightReplay((value) => value + 1)}>Replay entrance</button></div> : selected.details}</aside>
                       </motion.div>
                     </Squircle>
                   </motion.section>

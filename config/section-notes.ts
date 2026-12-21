@@ -5,8 +5,8 @@ export const sectionNotes: Partial<Record<SectionId, SectionNoteConfig>> = {
     text: "Exploring ideas\nthrough design and code",
     side: "right",
   },
-  insights: {
-    text: "Visitors and views\nover the last 7 days",
+  github: {
+    text: "From pixels\nto pull requests",
     side: "right",
   },
   testimonials: {

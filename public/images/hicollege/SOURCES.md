@@ -13,3 +13,7 @@ Copied from the local HiCollege Flutter project at `D:/apps/hi_college/mobile/as
 - Fonts in `/public/fonts/hicollege`: Outfit Regular and Barlow Condensed SemiBold, matching the Flutter theme and watermark. Both font families are distributed under the SIL Open Font License.
 
 Profile name, station, skills, affiliations and favorites are illustrative mock data. No HiCollege backend or account integration is used.
+
+The avatar, mode icons, and stickers are served as lossless WebP copies generated
+from the original PNG exports, preserving their original dimensions and
+alpha transparency. The original source artwork remains in the HiCollege project; duplicate PNG exports have been removed from this portfolio.

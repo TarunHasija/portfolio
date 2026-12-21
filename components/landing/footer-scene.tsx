@@ -14,8 +14,7 @@ import { footerClientConfig as footerConfig } from "@/config/site-client";
 import styles from "./footer-scene.module.css";
 
 const FooterEarth = dynamic(
-  () =>
-    import("@/components/landing/footer-earth").then((mod) => mod.FooterEarth),
+  () => import("@/components/landing/footer-earth").then((mod) => mod.FooterEarth),
   { ssr: false },
 );
 
@@ -182,7 +181,6 @@ export function FooterScene() {
         data-reveal=""
         data-visible={earthVisible ? "true" : undefined}
         onPointerMove={(event) => {
-          if (event.pointerType === "touch") return;
           const node = earthParallaxRef.current;
           if (!node) return;
           const bounds = event.currentTarget.getBoundingClientRect();
@@ -197,14 +195,10 @@ export function FooterScene() {
         className={`${styles.earthStage} relative mt-2 h-48 select-none overflow-hidden sm:h-52`}
       >
         <div className="relative left-1/2 h-full w-[calc(100%+24px)] min-w-180 -translate-x-1/2">
-          <div
-            ref={earthParallaxRef}
-            className={`${styles.earthParallax} h-full origin-bottom`}
-          >
+          <div ref={earthParallaxRef} className={`${styles.earthParallax} h-full origin-bottom`}>
             {earthMounted ? <FooterEarth /> : null}
           </div>
         </div>
-
       </div>
     </footer>
   );

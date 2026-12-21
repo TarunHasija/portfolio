@@ -104,7 +104,6 @@ export const siteConfig: PortfolioConfig = {
     "skills",
     "about",
     "experience",
-    "insights",
     "github",
     "testimonials",
     "bookshelf",
@@ -121,7 +120,7 @@ export const siteConfig: PortfolioConfig = {
     bookmarks: true,
     bookshelf: true,
     certifications: true,
-    insights: true,
+    insights: false,
     experience: true,
     services: false,
     workflow: false,
@@ -171,12 +170,9 @@ export const siteConfig: PortfolioConfig = {
     channels: socialsConfig.filter((item) => ["email", "linkedin"].includes(item.id)),
   },
   bookmarks: {
-    title: "Design resources",
+    title: "Skills I build for AI",
     items: [
-      { id: "material", title: "Material Design", domain: "m3.material.io", url: "https://m3.material.io/", icon: BookmarkCheckIcon },
-      { id: "apple-hig", title: "Apple Human Interface Guidelines", domain: "developer.apple.com", url: "https://developer.apple.com/design/human-interface-guidelines/", icon: BookmarkCheckIcon },
-      { id: "carbon", title: "IBM Carbon Design System", domain: "carbondesignsystem.com", url: "https://carbondesignsystem.com/", icon: BookmarkCheckIcon },
-      { id: "baseweb", title: "Uber Base Web", domain: "baseweb.design", url: "https://baseweb.design/", icon: BookmarkCheckIcon },
+      { id: "design-variants", title: "Design Variants", domain: "A skill I built for Claude, Codex, and other AI tools to explore 8–10 distinct, usable directions from one design or component. Read the skill ↗", url: "/design-variants-skill.md", icon: BookmarkCheckIcon },
     ],
   },
   certifications: {

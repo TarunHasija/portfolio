@@ -1,4 +1,3 @@
-import { SmoothCursor } from "@/components/shared/smooth-cursor";
 import { StackFolder } from "@/components/shared/stack-folder";
 import { personalClientConfig } from "@/config/site-client";
 import { PortfolioViewNav } from "@/components/portfolio/view-nav";
@@ -63,7 +62,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               </div>
               <PortfolioViewNav />
               <StackFolder />
-              <SmoothCursor />
             </TooltipProvider>
           </MotionProvider>
         </ThemeProvider>

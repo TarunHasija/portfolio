@@ -16,6 +16,9 @@ export const githubRepoStickers: readonly SiteStickerName[] = [
 ];
 
 export const githubSectionConfig = {
+  title: "Design, build, iterate",
+  description: "I explore interactions, build reusable components, and refine the details in code. Here’s a year of that work on GitHub.",
+  summaryLabels: ["Contributions", "Active days", "Best day"],
   username: "TarunHasija",
   profileUrl: "https://github.com/TarunHasija",
   calendarLabel: "Daily GitHub contributions",

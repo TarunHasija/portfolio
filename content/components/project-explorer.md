@@ -11,7 +11,7 @@ const projects = [
     status: "building",
     category: "ai-tool",
     href: "https://zeno.example.com",
-    image: "/images/zeno.png",
+    image: "/zeno.webp",
   },
   {
     id: "gridly",
