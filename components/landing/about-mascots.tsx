@@ -133,7 +133,6 @@ const CLAUDE_INDEX = MASCOTS.findIndex((mascot) => mascot.id === "claude");
 const STAR_INDEX = MASCOTS.findIndex((mascot) => mascot.id === "star");
 
 const SLOTS = [
-  { side: "left", seed: 4, delay: "0.25s" },
   { side: "right", seed: 11, delay: "0.55s" },
 ] as const;
 
@@ -269,11 +268,11 @@ function MascotArt({ mascot, seed }: { mascot: Mascot; seed: number }) {
   );
 }
 
-/** Two textured mascots peeking over the About heading. Click one to swap it. */
+/** Textured mascot peeking over the right side of the About heading. */
 export function AboutMascots() {
   const [picked, setPicked] = useState<[number, number]>([
-    CLAUDE_INDEX,
     STAR_INDEX,
+    CLAUDE_INDEX,
   ]);
   const [ducking, setDucking] = useState<[boolean, boolean]>([false, false]);
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);

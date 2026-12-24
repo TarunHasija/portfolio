@@ -11,10 +11,6 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-.mascot[data-side="left"] {
-  left: 14px;
-}
-
 .mascot[data-side="right"] {
   right: 24px;
 }
