@@ -14,9 +14,10 @@ export function HomeProjectExplorer({ projects = [], title = "Work", showHeading
   return (
     <section id={id} className={cn("border-t border-dashed", className)} data-work-grid="">
       {showHeading && <h2 className="section-heading">{title}</h2>}
-      <ul className="grid grid-cols-2 gap-x-4 gap-y-6 px-4 py-5 sm:gap-x-5 sm:px-6 sm:py-6">
+      <ul className="grid grid-cols-1 gap-x-4 gap-y-6 px-4 py-5 sm:grid-cols-2 sm:gap-x-5 sm:px-6 sm:py-6">
         {items.map((project) => {
-          const href = project.href ?? project.liveUrl ?? `/project/${project.id}`;
+          // Cards open the on-site project page; it carries the live/source links.
+          const href = project.href ?? `/project/${project.id}`;
           const external = /^https?:\/\//.test(href);
           const subtitle = project.subtitle ?? project.description;
           return <li key={project.id} className="min-w-0">

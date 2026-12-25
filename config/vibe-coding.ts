@@ -21,7 +21,7 @@ const emptyCard = (id: string, placement: string): BentoCard => ({
 
 export const vibeCards: BentoCard[] = [
   {
-    ...emptyCard("vibe-1", "vibe-one"),
+    ...emptyCard("magica-composer", "vibe-one"),
     title: "Magica Composer",
     attribution: "For Magica",
     summary: "An interactive composer with attachments, contextual menus, and thoughtful motion.",
@@ -29,7 +29,7 @@ export const vibeCards: BentoCard[] = [
     demo: "composer",
   },
   {
-    ...emptyCard("vibe-2", "vibe-two"),
+    ...emptyCard("hicollege-user-card", "vibe-two"),
     title: "HiCollege UserCard",
     attribution: "For HiCollege",
     summary: "Two sides of a personality: a light Work face and a dark Fun face with a 3D flip.",
@@ -37,7 +37,7 @@ export const vibeCards: BentoCard[] = [
     demo: "user-card",
   },
   {
-    ...emptyCard("vibe-3", "vibe-three"),
+    ...emptyCard("starlights", "vibe-three"),
     title: "Starlights",
     attribution: "For HiCollege",
     summary: "An animated onboarding collage with staggered entrances, floating artwork, and spring interactions.",
@@ -45,13 +45,13 @@ export const vibeCards: BentoCard[] = [
     demo: "starlight",
   },
   {
-    ...emptyCard("vibe-4", "vibe-four"),
+    ...emptyCard("folder-stack", "vibe-four"),
     title: "Folder Stack",
     attribution: "Miscellaneous",
     summary: "A colorful folder stack with individual hover lifts and tactile interactions.",
     icon: "folder",
     demo: "folder-stack",
   },
-  emptyCard("vibe-5", "vibe-five"),
-  emptyCard("vibe-6", "vibe-six"),
+  emptyCard("playground-slot-5", "vibe-five"),
+  emptyCard("playground-slot-6", "vibe-six"),
 ];

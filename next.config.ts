@@ -60,6 +60,12 @@ const nextConfig: NextConfig = {
       "scribbles-icons",
     ],
   },
+  async redirects() {
+    // Playground used to live at /vibe-coding; keep old links working.
+    return [
+      { source: "/vibe-coding", destination: "/playground", permanent: true },
+    ];
+  },
   async headers() {
     const staticAssetCache = [
       {

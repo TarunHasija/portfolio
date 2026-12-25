@@ -20,7 +20,7 @@ npm start
 
 ## Included
 
-- Persistent bottom Dashboard / Playground pill. Playground keeps its edge-to-edge masonry grid and expanding previews at `/vibe-coding`, with zero gaps between cards, square card edges, zero outer padding, shared theme tokens and a faint background glow.
+- Persistent bottom Dashboard / Playground pill. Playground keeps its edge-to-edge masonry grid and expanding previews at `/playground`, with zero gaps between cards, square card edges, zero outer padding, shared theme tokens and a faint background glow.
 - A blue glass tech stack folder opens on hover or tap, folding its cover and fanning three paper layers. Circular logo-only badges show Figma, Flutter, Codex, Claude, Notion and GitHub; edit `config/stack-folder.ts` to change them. The supplied emoji SVGs are stored in `public/images/`.
 
 - Personalized homepage: introduction, yearly work folders, verified contact links, component demos, skills, about and education, interactive experience, live GitHub activity, sample traffic insights, Austin Kleon bookshelf, design resources, certificates and footer.
@@ -56,7 +56,7 @@ No API keys are needed. There is no analytics tracking or data sent to the origi
 
 ## HiCollege UserCard
 
-The second Playground tile and homepage showcase include a local web adaptation of HiCollege's Flutter UserCard. It is presented as a visual, interactive demo in the Playground; the former component/code page redirects to `/vibe-coding#vibe-2`. Edit `components/ui/hicollege-user-card.tsx` and its CSS module for the reusable card; `components/portfolio/user-card-demo.tsx` supplies the responsive demo stage. The Work/Fun faces, 500 ms flip, emoji switch, avatar ring, watermark and row spacing follow the local Flutter implementation. Profile data and actions are illustrative and local. Artwork and font provenance are in `public/images/hicollege/SOURCES.md`, with font licenses alongside the fonts.
+The second Playground tile and homepage showcase include a local web adaptation of HiCollege's Flutter UserCard. It is presented as a visual, interactive demo in the Playground; the former component/code page redirects to `/playground#hicollege-user-card`. Edit `components/ui/hicollege-user-card.tsx` and its CSS module for the reusable card; `components/portfolio/user-card-demo.tsx` supplies the responsive demo stage. The Work/Fun faces, 500 ms flip, emoji switch, avatar ring, watermark and row spacing follow the local Flutter implementation. Profile data and actions are illustrative and local. Artwork and font provenance are in `public/images/hicollege/SOURCES.md`, with font licenses alongside the fonts.
 
 ## HiCollege Starlights
 

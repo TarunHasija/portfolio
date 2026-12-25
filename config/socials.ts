@@ -8,5 +8,5 @@ export const socialsConfig: SocialLink[] = [
   { id: "behance", platform: "Behance", handle: "@tarunhasija", href: "https://www.behance.net/tarunhasija", icon: "behance", action: "external", order: 3 },
   { id: "peerlist", platform: "Peerlist", handle: "@tarunhasija", href: "https://peerlist.io/tarunhasija", icon: "peerlist", action: "external", order: 4 },
   { id: "email", platform: "Email", handle: "ihasijatarun@gmail.com", href: "mailto:ihasijatarun@gmail.com", icon: "gmail", action: "mailto", tooltipDefault: "Send email", order: 5 },
-  { id: "resume", platform: "Résumé", handle: "Experience & education", href: "https://flowcv.com/resume/7eirnpehqq", icon: "portfolio", action: "external", order: 6 },
+  { id: "resume", platform: "Résumé", handle: "Download PDF", href: "/TarunHasija_resume.pdf", icon: "portfolio", action: "download", tooltipDefault: "Download résumé", order: 6 },
 ];

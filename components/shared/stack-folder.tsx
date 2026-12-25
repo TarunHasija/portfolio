@@ -129,7 +129,7 @@ function FolderArtwork({ open }: { open: boolean }) {
 
 export function StackFolder() {
   const pathname = usePathname();
-  if (pathname === "/vibe-coding" || pathname.startsWith("/vibe-coding/")) return null;
+  if (pathname === "/playground" || pathname.startsWith("/playground/")) return null;
   return <StackFolderControl />;
 }
 

@@ -25,7 +25,7 @@ Update the source tokens before changing this document. Prefer existing componen
 
 ## Portfolio views
 
-Keep the fixed bottom pill with **Dashboard** and **Playground** visible on desktop and mobile. `components/portfolio/view-nav.tsx` owns the switcher. Dashboard (`/`) contains the reference recreation and its internal pages. Playground (`/vibe-coding`) preserves the six masonry cards, square outer corners and click-to-expand previews; its content is editable in `config/vibe-coding.ts`.
+Keep the fixed bottom pill with **Dashboard** and **Playground** visible on desktop and mobile. `components/portfolio/view-nav.tsx` owns the switcher. Dashboard (`/`) contains the reference recreation and its internal pages. Playground (`/playground`) preserves the six masonry cards, square outer corners and click-to-expand previews; its content is editable in `config/vibe-coding.ts`.
 
 The pill uses the shared background, muted surface, border and text tokens, with 44px link targets. A single persistent active indicator moves horizontally between equal-width tabs over 220ms using `MOTION_EASE`; it is positioned immediately on initial load and stays independent of page layout animations. Navigation uses local routes and `aria-current`. Mobile section-menu and back-to-top controls sit above the pill to avoid collisions.
 

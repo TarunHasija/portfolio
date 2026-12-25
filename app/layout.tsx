@@ -1,7 +1,6 @@
-import { StackFolder } from "@/components/shared/stack-folder";
 import { personalClientConfig } from "@/config/site-client";
+import { StackFolder } from "@/components/shared/stack-folder";
 import { PortfolioViewNav } from "@/components/portfolio/view-nav";
-import { BottomNav } from "@/components/landing/bottom-nav";
 import { BackToTop } from "@/components/shared/back-to-top";
 import { FrameGutters } from "@/components/shared/frame-gutters";
 import { MotionProvider } from "@/components/shared/motion-provider";
@@ -40,15 +39,12 @@ export const metadata: Metadata = {
 };
 export const viewport: Viewport = {
   width: "device-width", initialScale: 1, viewportFit: "cover",
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
-  ],
+  themeColor: "#0a0a0a",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`bg-background font-sans ${dmSans.variable} ${instrumentSerif.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`dark bg-background font-sans ${dmSans.variable} ${instrumentSerif.variable}`} suppressHydrationWarning>
       <head><link rel="preload" as="image" type="image/svg+xml" href="/icons/site-icons.svg" /></head>
       <body className={`${geistMono.variable} antialiased`}>
         <noscript><style>{`.no-js-visible { opacity: 1 !important; transform: none !important; filter: none !important; }`}</style></noscript>
@@ -58,10 +54,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <div data-site-chrome="" className="contents"><SiteHeader /><FrameGutters /></div>
               <div data-site-frame="" className="relative mx-auto w-full max-w-[var(--frame-max-w)]">
                 <div data-site-surface="" className="relative w-full border-x bg-muted/20">{children}</div>
-                <div data-site-chrome="" className="contents"><BottomNav /><BackToTop /></div>
+                <div data-site-chrome="" className="contents"><BackToTop /></div>
               </div>
               <PortfolioViewNav />
-              <StackFolder />
+              <div className="hidden md:block"><StackFolder /></div>
             </TooltipProvider>
           </MotionProvider>
         </ThemeProvider>

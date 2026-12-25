@@ -9,20 +9,20 @@ import styles from "./view-nav.module.css";
 
 const views = [
   { href: "/", label: "Dashboard", Icon: LayoutGrid },
-  { href: "/vibe-coding", label: "Playground", Icon: Code2 },
+  { href: "/playground", label: "Playground", Icon: Code2 },
 ];
 
 export function PortfolioViewNav() {
   const pathname = usePathname();
   const reducedMotion = useReducedMotion();
-  const activeHref = pathname.startsWith("/vibe-coding") ? "/vibe-coding" : "/";
+  const activeHref = pathname.startsWith("/playground") ? "/playground" : "/";
 
   return (
     <nav className={styles.nav} aria-label="Portfolio views">
       <motion.span
         className={styles.active}
         initial={false}
-        animate={{ x: activeHref === "/vibe-coding" ? "100%" : "0%" }}
+        animate={{ x: activeHref === "/playground" ? "100%" : "0%" }}
         transition={{ duration: reducedMotion ? 0 : 0.22, ease: MOTION_EASE }}
         aria-hidden="true"
       />

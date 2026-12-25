@@ -10,6 +10,7 @@ import { m } from "motion/react";
 import { revealOnMount } from "@/lib/motion";
 import dynamic from "next/dynamic";
 import { bannerClientConfig } from "@/config/site-client";
+import { lightModeEnabled } from "@/config/theme";
 import { trackEvent } from "@/lib/analytics";
 import { Moon, Search, Sun } from "@/components/shared/site-icons";
 import { useTheme } from "next-themes";
@@ -121,6 +122,7 @@ export function HeaderActions() {
       }
 
       if (
+        lightModeEnabled &&
         e.key.toLowerCase() === bannerClientConfig.themeShortcut.toLowerCase()
       ) {
         e.preventDefault();
@@ -157,7 +159,7 @@ export function HeaderActions() {
           </TooltipContent>
         </Tooltip>
         <GitHubNavLink />
-        <Tooltip>
+        {lightModeEnabled && <Tooltip>
           <TooltipTrigger asChild>
             <button
               type="button"
@@ -174,7 +176,7 @@ export function HeaderActions() {
           <TooltipContent>
             <p>{bannerClientConfig.themeTooltip} <Kbd>{bannerClientConfig.themeShortcut}</Kbd></p>
           </TooltipContent>
-        </Tooltip>
+        </Tooltip>}
       </m.div>
 
 

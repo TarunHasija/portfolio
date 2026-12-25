@@ -38,7 +38,7 @@ const benefitIcons = {
 
 export default function ComponentsPage() {
   const components = getEnabledComponents();
-  if (components.length === 0) redirect("/vibe-coding");
+  if (components.length === 0) redirect("/playground");
   const publishedComponents = components.filter((component) => component.distribution !== "local");
   const note = sectionNotes.components;
 

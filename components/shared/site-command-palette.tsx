@@ -2,7 +2,6 @@
 
 import {
   Contrast,
-  BookmarkCheckIcon,
   FolderOpen,
   Home,
   Layers,
@@ -25,10 +24,10 @@ import {
   type CommandPalettePage,
 } from "@/components/ui/command-palette";
 import { vibeCards } from "@/config/vibe-coding";
-import { bookshelfConfig } from "@/config/books";
 import projectFavicons from "@/config/project-favicons.generated.json";
 import { projectsConfig } from "@/config/projects";
 import { bannerClientConfig, siteUrl } from "@/config/site-client";
+import { lightModeEnabled } from "@/config/theme";
 import type { Project } from "@/config/types";
 import { cn } from "@/lib/utils";
 
@@ -89,7 +88,7 @@ export function SiteCommandPalette({
           label: component.title!,
           icon: <PortfolioSticker name={component.icon ?? "sparkles"} className="size-4" />,
           keywords: ["component", "playground", "showcase", component.id],
-          onSelect: go(`/vibe-coding#${component.id}`),
+          onSelect: go(`/playground#${component.id}`),
         };
       },
     );
@@ -123,14 +122,7 @@ export function SiteCommandPalette({
             label: "Playground",
             icon: <Layers className="size-4" />,
             keywords: ["components", "experiments", "showcase"],
-            onSelect: go("/vibe-coding"),
-          },
-          {
-            id: "go-bookshelf",
-            label: bookshelfConfig.title,
-            icon: <BookmarkCheckIcon className="size-4" />,
-            keywords: ["books", "reading", "library", "shelf"],
-            onSelect: go(bookshelfConfig.href),
+            onSelect: go("/playground"),
           },
         ],
       },
@@ -159,20 +151,20 @@ export function SiteCommandPalette({
                 .catch(() => {});
             },
           },
-          {
+          ...(lightModeEnabled ? [{
             id: "change-theme",
             label: "Change theme…",
             icon: <Contrast className="size-4" />,
             keywords: ["dark", "light", "system", "appearance", "mode"],
             page: "theme",
-          },
+          }] : []),
         ],
       },
     ];
   }, [router]);
 
   const pages = useMemo<CommandPalettePage[]>(
-    () => [
+    () => lightModeEnabled ? [
       {
         id: "theme",
         label: "Theme",
@@ -198,7 +190,7 @@ export function SiteCommandPalette({
           },
         ],
       },
-    ],
+    ] : [],
     [setTheme],
   );
 

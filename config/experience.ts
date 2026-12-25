@@ -92,5 +92,7 @@ export const experienceConfig: ExperienceItem[] = [
       "Work across design and code to turn concepts into usable experiences.",
     ],
     order: 6,
+    // Hidden: no dates, clients or outcomes yet. Re-enable once it has them.
+    enabled: false,
   },
 ];

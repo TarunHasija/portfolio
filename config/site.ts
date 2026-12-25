@@ -24,10 +24,10 @@ export const aboutGreetings: AboutGreetings = {
 // Profile: https://www.linkedin.com/in/tarun-hasija9/
 // Supporting role dates and education: https://peerlist.io/tarunhasija/resume
 export const aboutItems: AboutItem[] = [
-  { id: "design-build", lead: "I'm Tarun, a designer who also codes.", illustration: "browser", body: "I work across UI/UX and Flutter, from Figma prototypes to the interfaces people use." },
-  { id: "current", lead: "At Galaxy.ai / Magica,", illustration: "notebook", body: "I work on AI product experiences and design-system consistency, and contribute to frontend implementation." },
-  { id: "approach", lead: "My focus is the connection between design and development:", illustration: "plane", body: "clear user journeys, reusable components and thoughtful interactions." },
-  { id: "education", lead: "Bachelor of Computer Applications (IT),", illustration: "notebook", body: "Vivekananda Institute of Professional Studies, 2022–2025. CGPA: 9.136." },
+  { id: "background", lead: "I'm Tarun, a developer turned designer.", body: "I think about how a screen will be built while I'm still drawing it." },
+  { id: "venue-buddy", lead: "I shipped Venue Buddy", body: "at Misfits, live on the App Store and Play Store." },
+  { id: "galaxy", lead: "Now at Galaxy.ai,", body: "I design AI product flows for Magica, keep its design system consistent and help build it in Flutter." },
+  { id: "craft", lead: "I care about the parts that are easy to skip:", body: "empty states, errors, loading, and components that hold up when reused." },
 ];
 
 export const footerConfig: FooterConfig = footerClientConfig;
@@ -99,15 +99,16 @@ export const siteConfig: PortfolioConfig = {
   personal: personalClientConfig,
   sectionOrder: [
     "projects",
-    "socials",
     "components",
-    "skills",
-    "about",
     "experience",
+    "about",
+    "skills",
+    "bookmarks",
     "github",
+    "socials",
+    // Disabled below; position only matters once a flag is turned back on.
     "testimonials",
     "bookshelf",
-    "bookmarks",
     "certifications",
   ],
   sectionFlags: {
@@ -118,8 +119,8 @@ export const siteConfig: PortfolioConfig = {
     testimonials: false,
     projects: true,
     bookmarks: true,
-    bookshelf: true,
-    certifications: true,
+    bookshelf: false,
+    certifications: false,
     insights: false,
     experience: true,
     services: false,

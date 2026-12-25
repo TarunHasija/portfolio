@@ -1,11 +1,10 @@
-import type { AboutItem } from "@/config/types";
 import styles from "./about-illustration.module.css";
 
 /** Small decorative objects that sit on the text baseline. */
 export function AboutIllustration({
   kind,
 }: {
-  kind: AboutItem["illustration"];
+  kind: "browser" | "notebook" | "plane";
 }) {
   return (
     <svg

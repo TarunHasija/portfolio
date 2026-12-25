@@ -135,7 +135,6 @@ export type AboutGreetings = Record<"morning" | "afternoon" | "evening", string>
 export interface AboutItem {
   id: string;
   lead: string;
-  illustration: "browser" | "notebook" | "plane";
   body: string;
 }
 
@@ -185,7 +184,8 @@ export interface SocialLink {
   icon: SocialIcon;
   order: number;
   enabled?: boolean;
-  action?: "copy" | "external" | "mailto";
+  /** "download" saves the file at `href` instead of navigating to it. */
+  action?: "copy" | "external" | "mailto" | "download";
   copyValue?: string;
   shortcutKey?: string;
   tooltipDefault?: string;

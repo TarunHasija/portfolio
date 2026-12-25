@@ -3,7 +3,7 @@ import type { ComponentDoc } from "./types";
 /** Home page teaser linking to Playground. */
 export const componentsSectionConfig = {
   title: "Playground",
-  href: "/vibe-coding",
+  href: "/playground",
   /** How many titled Playground cards the home page previews before "See all". */
   previewCount: 4,
   seeMoreLabel: "See all",

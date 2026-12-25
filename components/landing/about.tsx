@@ -1,6 +1,5 @@
 import { aboutGreetings, aboutItems, siteConfig } from "@/config/site";
 import { AboutGreeting } from "./about-greeting";
-import { AboutIllustration } from "./about-illustration";
 import { AboutMascots } from "./about-mascots";
 
 export const About = () => {
@@ -17,12 +16,8 @@ export const About = () => {
       </div>
       <ul className="list-disc space-y-2 px-6 pb-2 pl-10 marker:text-muted-foreground/40">
         {aboutItems.map((item) => (
-          <li
-            key={item.id}
-            className="pl-1 text-base leading-8 text-muted-foreground"
-          >
-            <span className="font-medium text-foreground">{item.lead}</span>{" "}
-            <AboutIllustration kind={item.illustration} /> {item.body}
+          <li key={item.id} className="pl-1 text-base leading-8 text-muted-foreground">
+            <strong className="font-semibold text-foreground">{item.lead}</strong>{" "}{item.body}
           </li>
         ))}
       </ul>

@@ -176,24 +176,39 @@ const Social = () => {
             );
           }
 
+          const linkClassName = "group micro-press block focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-foreground/20 focus-visible:ring-offset-0";
+          const trackClick = () => {
+            trackEvent("social_link_clicked", {
+              platform: social.platform,
+              url: social.href ?? "",
+              location: "social_section",
+            });
+          };
+
           return (
             <Tooltip key={social.id}>
               <TooltipTrigger asChild>
-                <Link
-                  href={social.href ?? "#"}
-                  target={social.action === "external" ? "_blank" : undefined}
-                  rel={social.action === "external" ? "noopener noreferrer" : undefined}
-                  onClick={() => {
-                    trackEvent("social_link_clicked", {
-                      platform: social.platform,
-                      url: social.href ?? "",
-                      location: "social_section",
-                    });
-                  }}
-                  className="group micro-press block focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-foreground/20 focus-visible:ring-offset-0"
-                >
-                  {cellContent}
-                </Link>
+                {social.action === "download" ? (
+                  // Plain anchor: next/link would try a client navigation to the file.
+                  <a
+                    href={social.href ?? "#"}
+                    download
+                    onClick={trackClick}
+                    className={linkClassName}
+                  >
+                    {cellContent}
+                  </a>
+                ) : (
+                  <Link
+                    href={social.href ?? "#"}
+                    target={social.action === "external" ? "_blank" : undefined}
+                    rel={social.action === "external" ? "noopener noreferrer" : undefined}
+                    onClick={trackClick}
+                    className={linkClassName}
+                  >
+                    {cellContent}
+                  </Link>
+                )}
               </TooltipTrigger>
               <TooltipContent>
                 <p>{social.tooltipDefault ?? social.platform}</p>

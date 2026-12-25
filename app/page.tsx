@@ -1,8 +1,6 @@
 import { Experience } from "@/components/landing/experience";
 import { About } from "@/components/landing/about";
 import { Bookmarks } from "@/components/landing/bookmarks";
-import { Bookshelf } from "@/components/landing/bookshelf";
-import { Certifications } from "@/components/landing/certifications";
 import { ComponentHighlights } from "@/components/landing/component-highlights";
 import { Footer } from "@/components/landing/footer";
 import { GitHubSection } from "@/components/landing/github-section";
@@ -17,7 +15,6 @@ import Social from "@/components/landing/social";
 import { PixelDissolve } from "@/components/ui/pixel-dissolve";
 import { SideNote } from "@/components/shared/side-note";
 import { projectsConfig, projectsSectionConfig } from "@/config/projects";
-import { getEnabledBooks } from "@/config/books";
 import { sectionNotes } from "@/config/section-notes";
 import { siteConfig } from "@/config/site";
 import type { SectionId } from "@/config/types";
@@ -45,9 +42,10 @@ const explorerProjects: ProjectExplorerItem[] = projectsConfig.map(
   }),
 );
 
-// Disabled sections (services, workflow, contact) are intentionally
-// omitted here so Turbopack does not include their client chunks in `/` while
-// their sectionFlags remain false. Re-add a factory here when enabling one.
+// Disabled sections (services, workflow, contact, bookshelf, certifications)
+// are intentionally omitted here so Turbopack does not include their client
+// chunks in `/` while their sectionFlags remain false. Re-add a factory here
+// when enabling one.
 const staticSections: Partial<
   Record<Exclude<SectionId, "github">, () => ReactElement>
 > = {
@@ -63,8 +61,6 @@ const staticSections: Partial<
   ),
   components: () => <ComponentHighlights />,
   bookmarks: () => <Bookmarks />,
-  bookshelf: () => <Bookshelf books={getEnabledBooks()} />,
-  certifications: () => <Certifications />,
 };
 
 export default function Home() {
